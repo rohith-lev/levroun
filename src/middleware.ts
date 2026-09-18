@@ -36,6 +36,7 @@ export default withAuth(
       authorized({ token, req }) {
         const { pathname } = req.nextUrl;
         if (pathname === '/admin/login') return true;
+        if (pathname === '/api/admin/popups/active') return true;
         if (pathname.startsWith('/admin')) return !!token;
         if (pathname.startsWith('/api/admin')) return !!token;
         return true;

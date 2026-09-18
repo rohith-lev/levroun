@@ -1,6 +1,6 @@
 'use client';
 
-import { Menu, Bell, ChevronDown } from 'lucide-react';
+import { Menu, Bell } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 
 interface Props {
@@ -15,35 +15,37 @@ export default function AdminTopbar({ title, onMenuClick }: Props) {
     .map((n) => n[0])
     .join('')
     .toUpperCase()
-    .slice(0, 2) ?? 'AD';
+    .slice(0, 2) ?? 'LA';
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between h-14 px-4 lg:px-6 bg-[#0F1521]/80 backdrop-blur-md border-b border-white/10">
+    <header className="sticky top-0 z-30 flex items-center justify-between h-14 px-4 lg:px-6 bg-[#090D14]/90 backdrop-blur-md border-b border-white/10">
       <div className="flex items-center gap-3">
         <button
           onClick={onMenuClick}
-          className="lg:hidden p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+          className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
         >
           <Menu className="w-5 h-5" />
         </button>
-        <h1 className="text-sm font-semibold text-white">{title}</h1>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-slate-500">LEVROUN /</span>
+          <h1 className="text-sm font-bold text-white tracking-tight">{title}</h1>
+        </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        <button className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors relative">
+      <div className="flex items-center gap-3">
+        <button className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors relative">
           <Bell className="w-4 h-4" />
-          <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-orange-500" />
+          <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
         </button>
 
-        <div className="flex items-center gap-2 pl-2 border-l border-white/10 ml-1">
-          <div className="w-7 h-7 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-xs font-bold">
+        <div className="flex items-center gap-2.5 pl-3 border-l border-white/10">
+          <div className="w-7 h-7 rounded-lg bg-white text-slate-950 flex items-center justify-center text-xs font-black">
             {initials}
           </div>
           <div className="hidden sm:block">
-            <p className="text-xs font-medium text-white leading-none">{session?.user?.name ?? 'Admin'}</p>
-            <p className="text-[10px] text-slate-500 mt-0.5">{session?.user?.email ?? ''}</p>
+            <p className="text-xs font-bold text-white leading-none">{session?.user?.name ?? 'Levroun Admin'}</p>
+            <p className="text-[10px] text-slate-400 font-mono mt-0.5">{session?.user?.email ?? 'admin@levroun.com'}</p>
           </div>
-          <ChevronDown className="w-3 h-3 text-slate-500 hidden sm:block" />
         </div>
       </div>
     </header>

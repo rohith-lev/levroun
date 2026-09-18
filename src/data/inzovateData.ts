@@ -231,50 +231,7 @@ export const WHY_CHOOSE_INZOVATE = [
   }
 ];
 
-export const INZOVATE_TESTIMONIALS = [
-  {
-    quote: "LEVROUN INDIA's team transformed our vision into a high-performing digital platform. Their technical expertise, responsiveness, and dedication were exceptional throughout the launch.",
-    name: 'Dr. M. Vairavel',
-    role: 'Founder',
-    company: 'Kalaivani Publications',
-    website: 'https://kalaivanipublications.com/'
-  },
-  {
-    quote: "LEVROUN INDIA developed a professional, fast, and easy-to-navigate web portal for our academy. Their team was responsive and delivered beyond our expectations.",
-    name: 'N Hariharen',
-    role: 'Founder',
-    company: 'Shine IAS Academy',
-    website: 'http://www.shineiasacademy.in/'
-  },
-  {
-    quote: "LEVROUN INDIA delivered an outstanding software solution for our internal engineering operations. The team's agility ensured we met critical launch deadlines smoothly.",
-    name: 'R Suresh',
-    role: 'Managing Director',
-    company: 'Bhavani Engineering',
-    website: 'https://www.bhavaniengineering.com'
-  },
-  {
-    quote: "LEVROUN INDIA designed a clean, functional e-commerce platform for our electronics store. Their ongoing tech support and attention to detail have been commendable.",
-    name: 'S Murugan',
-    role: 'Owner',
-    company: 'Sree Murugan Electronics & Home Appliances',
-    website: 'https://www.sreemuruganelectronics.in/'
-  },
-  {
-    quote: "The engineering team at LEVROUN INDIA understood our exact requirements for our fabric manufacturing business. Highly recommended for custom software development!",
-    name: 'Dinesh',
-    role: 'Managing Director',
-    company: 'Dinesh Exports – Woven Fabric Manufacturer',
-    website: 'https://dineshexports.com/'
-  },
-  {
-    quote: "LEVROUN INDIA helped us revamp our online brand presence with a modern, high-speed website. Their professionalism and timely delivery exceeded expectations.",
-    name: 'Annapoorani Group',
-    role: 'Executive Director',
-    company: 'Annapoorani Textiles',
-    website: 'https://annapooranigroup.in/'
-  }
-];
+
 
 export interface TechStackItem {
   name: string;

@@ -19,17 +19,17 @@ export const authOptions: NextAuthOptions = {
         const password = credentials.password.trim().slice(0, 128);
 
         // Fallback default admin credentials check
-        const defaultEmail = (process.env.ADMIN_EMAIL || 'admin@inzovate.com').toLowerCase();
+        const defaultEmail = (process.env.ADMIN_EMAIL || 'admin@levroun.com').toLowerCase();
         const defaultPassword = process.env.ADMIN_PASSWORD || 'Admin@123';
 
         if (
-          (email === defaultEmail || email === 'admin@inzovate-technologies.com') &&
+          (email === defaultEmail || email === 'admin@levroun.tech') &&
           password === defaultPassword
         ) {
           return {
             id: 'admin-1',
             email: email,
-            name: 'Inzovate Admin',
+            name: 'Levroun Admin',
             role: 'admin',
           };
         }

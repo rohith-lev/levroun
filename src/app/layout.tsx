@@ -99,10 +99,12 @@ export default function RootLayout({
         availableLanguage: ['English', 'Tamil']
       }
     ],
-    email: 'hello@levroun.com',
-    telephone: '+91 8939806110',
+    email: 'support@levroun.com',
+    telephone: ['+91 8939806110', '+91 9344709730'],
     sameAs: [
-      'https://levroun.com'
+      'https://levroun.com',
+      'https://in.linkedin.com/company/levroun-india',
+      'https://www.instagram.com/levroun.india/'
     ]
   };
 
@@ -138,8 +140,8 @@ export default function RootLayout({
         closes: '17:30'
       }
     ],
-    telephone: '+91 8939806110',
-    email: 'hello@levroun.com',
+    telephone: ['+91 8939806110', '+91 9344709730'],
+    email: 'support@levroun.com',
     priceRange: '₹₹₹'
   };
 

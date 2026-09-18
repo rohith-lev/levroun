@@ -5,8 +5,8 @@ import AdminSessionProvider from '@/components/admin/AdminSessionProvider';
 import AdminShell from '@/components/admin/AdminShell';
 
 export const metadata: Metadata = {
-  title: 'Admin CMS | Inzovate Technologies',
-  description: 'Inzovate Technologies Admin Panel',
+  title: 'LEVROUN CMS | Admin Control Center',
+  description: 'LEVROUN INDIA Central Management System',
 };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

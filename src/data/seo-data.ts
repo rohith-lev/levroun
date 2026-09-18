@@ -41,8 +41,8 @@ export const BUSINESS_INFO = {
   pincodePrimary: '',
   pincodeSecondary: '',
   phone: '+91 8939806110',
-  phoneSecondary: '',
-  email: 'hello@levroun.com',
+  phoneSecondary: '+91 9344709730',
+  email: 'support@levroun.com',
   website: 'https://levroun.com',
   coordinates: { lat: 11.3410, lng: 77.7172 }
 };

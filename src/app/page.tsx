@@ -6,6 +6,7 @@ import InzovateServicesSection from '@/components/sections/InzovateServicesSecti
 import InzovateProductsSection from '@/components/sections/InzovateProductsSection';
 import InzovateTechStackSection from '@/components/sections/InzovateTechStackSection';
 import InzovateAboutSection from '@/components/sections/InzovateAboutSection';
+import InfrastructureSection from '@/components/sections/InfrastructureSection';
 import InzovateTestimonialsSection from '@/components/sections/InzovateTestimonialsSection';
 import InzovateContactSection from '@/components/sections/InzovateContactSection';
 
@@ -17,6 +18,7 @@ export default function Home() {
       <InzovateProductsSection />
       <InzovateTechStackSection />
       <InzovateAboutSection />
+      <InfrastructureSection />
       <InzovateTestimonialsSection />
       <InzovateContactSection />
     </>

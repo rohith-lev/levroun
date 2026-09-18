@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
 
 interface Popup {
@@ -15,6 +16,7 @@ interface Popup {
   timerDelay?: number;
   frequency: 'once' | 'always' | 'daily';
   pages: 'homepage' | 'all';
+  updatedAt?: string;
 }
 
 const TYPE_ACCENT: Record<string, string> = {
@@ -24,27 +26,33 @@ const TYPE_ACCENT: Record<string, string> = {
   discount: 'from-emerald-600 to-emerald-500',
 };
 
-// Allowlist of safe URL origins for CTA links
-const ALLOWED_ORIGINS = ['https://levroun.com', 'http://localhost:3000'];
+function normalizeCTAUrl(url: string): { href: string; isExternal: boolean } {
+  if (!url) return { href: '/contact', isExternal: false };
+  const trimmed = url.trim();
 
-
-function safeCTAUrl(url: string): string {
-  if (!url) return '/contact';
-  if (url.startsWith('/') || url.startsWith('#')) return url;
-  try {
-    const parsed = new URL(url, 'https://levroun.com');
-
-    if (ALLOWED_ORIGINS.some(o => parsed.origin === new URL(o).origin)) {
-      return parsed.pathname + parsed.search + parsed.hash;
-    }
-    return '/contact';
-  } catch {
-    return '/contact';
+  // Block javascript: or data: links
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) {
+    return { href: '/contact', isExternal: false };
   }
+
+  // Safe external URLs
+  if (/^https?:\/\//i.test(trimmed)) {
+    return { href: trimmed, isExternal: true };
+  }
+
+  if (/^(mailto|tel):/i.test(trimmed)) {
+    return { href: trimmed, isExternal: true };
+  }
+
+  // Internal relative URL
+  if (trimmed.startsWith('/') || trimmed.startsWith('#')) {
+    return { href: trimmed, isExternal: false };
+  }
+
+  return { href: `/${trimmed}`, isExternal: false };
 }
 
 const STORAGE_KEY = 'levroun_popup_seen';
-
 
 function shouldShow(popup: Popup): boolean {
   if (popup.frequency === 'always') return true;
@@ -53,9 +61,17 @@ function shouldShow(popup: Popup): boolean {
     const seen: Record<string, number> = raw ? JSON.parse(raw) : {};
     const last = seen[popup._id];
     if (!last) return true;
+
+    // If campaign was updated after it was seen, show it again so edits/updates are visible
+    if (popup.updatedAt) {
+      const updatedTime = new Date(popup.updatedAt).getTime();
+      if (updatedTime > last) return true;
+    }
+
     if (popup.frequency === 'daily') {
       return Date.now() - last > 24 * 60 * 60 * 1000;
     }
+
     // 'once'
     return false;
   } catch {
@@ -73,45 +89,78 @@ function markSeen(id: string) {
 }
 
 export default function PopupBanner() {
+  const pathname = usePathname();
   const [popup, setPopup] = useState<Popup | null>(null);
   const [visible, setVisible] = useState(false);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const activePopupRef = useRef<Popup | null>(null);
+
+  const close = useCallback(() => {
+    setVisible(false);
+    if (activePopupRef.current?._id) {
+      markSeen(activePopupRef.current._id);
+    }
+  }, []);
 
   useEffect(() => {
-    fetch('/api/admin/popups/active')
+    let isCancelled = false;
+
+    fetch('/api/admin/popups/active', { cache: 'no-store' })
       .then((r) => r.json())
       .then(({ popup: p }: { popup: Popup | null }) => {
-        if (!p || !shouldShow(p)) return;
+        if (isCancelled || !p) return;
+
+        // Check page targeting: if 'homepage', only show on root '/'
+        const isHomePage = pathname === '/' || pathname === '';
+        if (p.pages === 'homepage' && !isHomePage) {
+          setVisible(false);
+          return;
+        }
+
+        if (!shouldShow(p)) return;
+
+        activePopupRef.current = p;
 
         const show = () => {
-          setPopup(p);
-          setVisible(true);
-          markSeen(p._id);
+          if (!isCancelled) {
+            setPopup(p);
+            setVisible(true);
+          }
         };
 
         if (p.trigger === 'immediate') {
           show();
         } else if (p.trigger === 'timed') {
-          const t = setTimeout(show, p.timerDelay ?? 3000);
-          return () => clearTimeout(t);
+          timerRef.current = setTimeout(show, p.timerDelay ?? 2000);
         } else if (p.trigger === 'exit_intent') {
+          // Fallback timer for mobile/touch devices where mouseleave doesn't trigger
+          timerRef.current = setTimeout(show, 10000);
+
           const handler = (e: MouseEvent) => {
             if (e.clientY < 10) {
               show();
+              if (timerRef.current) clearTimeout(timerRef.current);
               document.removeEventListener('mouseleave', handler);
             }
           };
           document.addEventListener('mouseleave', handler);
-          return () => document.removeEventListener('mouseleave', handler);
+          return () => {
+            document.removeEventListener('mouseleave', handler);
+          };
         }
       })
       .catch(() => {/* silently ignore */});
-  }, []);
 
-  const close = useCallback(() => setVisible(false), []);
+    return () => {
+      isCancelled = true;
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [pathname]);
 
   if (!visible || !popup) return null;
 
   const accent = TYPE_ACCENT[popup.type] ?? 'from-orange-600 to-orange-500';
+  const { href: ctaHref, isExternal } = normalizeCTAUrl(popup.ctaUrl);
 
   return (
     <div
@@ -153,9 +202,13 @@ export default function PopupBanner() {
 
           <div className="flex gap-3">
             <a
-              href={safeCTAUrl(popup.ctaUrl)}
+              href={ctaHref}
+              onClick={() => {
+                if (popup._id) markSeen(popup._id);
+              }}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
               className={`flex-1 text-center py-3 rounded-xl bg-gradient-to-r ${accent} text-white text-sm font-bold hover:opacity-90 transition-opacity`}
-              rel="noopener noreferrer"
             >
               {popup.ctaText}
             </a>
@@ -179,3 +232,4 @@ export default function PopupBanner() {
     </div>
   );
 }
+

@@ -14,6 +14,10 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
 
   await connectDB();
   const body = await req.json();
+
+  if (body.startDate === '') body.startDate = null;
+  if (body.endDate === '') body.endDate = null;
+
   const popup = await PopupCampaign.findByIdAndUpdate(params.id, body, { new: true });
   if (!popup) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 

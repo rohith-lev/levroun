@@ -29,9 +29,9 @@ function loadEnv() {
 loadEnv();
 
 const MONGODB_URI = process.env.MONGODB_URI;
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@winora.com';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@levroun.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@123';
-const ADMIN_NAME = 'Super Admin';
+const ADMIN_NAME = 'Levroun Admin';
 
 if (!MONGODB_URI) {
   console.error('Error: MONGODB_URI environment variable is not defined.');
@@ -54,14 +54,19 @@ async function seed() {
   try {
     console.log('Connecting to MongoDB...');
     await mongoose.connect(MONGODB_URI!);
-    console.log('Connected successfully.');
+    console.log('Connected successfully to database:', mongoose.connection.name);
 
     const existing = await Admin.findOne({ email: ADMIN_EMAIL.toLowerCase() });
+    const hashedPassword = await bcrypt.hash(ADMIN_PASSWORD, 12);
+
     if (existing) {
-      console.log(`Admin user with email "${ADMIN_EMAIL}" already exists.`);
+      console.log(`Admin user with email "${ADMIN_EMAIL}" already exists. Updating password...`);
+      existing.password = hashedPassword;
+      existing.name = ADMIN_NAME;
+      await existing.save();
+      console.log('Admin user updated successfully!');
     } else {
       console.log(`Creating admin user: ${ADMIN_EMAIL}...`);
-      const hashedPassword = await bcrypt.hash(ADMIN_PASSWORD, 12);
       await Admin.create({
         email: ADMIN_EMAIL.toLowerCase(),
         password: hashedPassword,
@@ -69,11 +74,11 @@ async function seed() {
         role: 'super_admin',
       });
       console.log('Admin user seeded successfully!');
-      console.log('----------------------------------------');
-      console.log(`Email: ${ADMIN_EMAIL}`);
-      console.log(`Password: ${ADMIN_PASSWORD}`);
-      console.log('----------------------------------------');
     }
+    console.log('----------------------------------------');
+    console.log(`Email:    ${ADMIN_EMAIL}`);
+    console.log(`Password: ${ADMIN_PASSWORD}`);
+    console.log('----------------------------------------');
   } catch (err) {
     console.error('Seeding failed:', err);
   } finally {

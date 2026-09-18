@@ -20,6 +20,9 @@ export async function POST(req: NextRequest) {
   await connectDB();
   const body = await req.json();
 
+  if (body.startDate === '') body.startDate = null;
+  if (body.endDate === '') body.endDate = null;
+
   const popup = await PopupCampaign.create(body);
   return NextResponse.json({ popup }, { status: 201 });
 }

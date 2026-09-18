@@ -49,7 +49,15 @@ export default function PopupsPage() {
   useEffect(() => { fetchPopups(); }, []);
 
   function openCreate() { setEditing(null); setForm(EMPTY); setModalOpen(true); }
-  function openEdit(p: Popup) { setEditing(p); setForm({ ...p }); setModalOpen(true); }
+  function openEdit(p: Popup) {
+    setEditing(p);
+    setForm({
+      ...p,
+      startDate: p.startDate ? String(p.startDate).split('T')[0] : '',
+      endDate: p.endDate ? String(p.endDate).split('T')[0] : '',
+    });
+    setModalOpen(true);
+  }
 
   async function handleSave() {
     setSaving(true);
@@ -92,20 +100,25 @@ export default function PopupsPage() {
     toast.success('Campaign deleted');
   }
 
-  const field = (key: keyof typeof form, label: string, type = 'text', opts?: string[]) => (
-    <div className="space-y-1.5">
-      <label className="text-xs font-medium text-slate-400">{label}</label>
-      {opts ? (
-        <select value={String(form[key])} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
-          className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40">
-          {opts.map(o => <option key={o} value={o}>{o}</option>)}
-        </select>
-      ) : (
-        <input type={type} value={String(form[key] ?? '')} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
-          className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40" />
-      )}
-    </div>
-  );
+  const field = (key: keyof typeof form, label: string, type = 'text', opts?: string[]) => {
+    const rawVal = form[key];
+    const displayVal = type === 'date' && rawVal ? String(rawVal).split('T')[0] : String(rawVal ?? '');
+
+    return (
+      <div className="space-y-1.5">
+        <label className="text-xs font-medium text-slate-400">{label}</label>
+        {opts ? (
+          <select value={String(form[key])} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
+            className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40">
+            {opts.map(o => <option key={o} value={o}>{o}</option>)}
+          </select>
+        ) : (
+          <input type={type} value={displayVal} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
+            className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40" />
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto">
