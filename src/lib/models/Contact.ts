@@ -1,6 +1,7 @@
 import mongoose, { Schema, Document, Model } from 'mongoose';
 
 export interface IContact extends Document {
+  source?: 'pip' | 'website';
   name: string;
   email: string;
   phone?: string;
@@ -11,6 +12,7 @@ export interface IContact extends Document {
 
 const ContactSchema = new Schema<IContact>(
   {
+    source:{type:String,enum:['pip','website'],default:'website'},
     name: { type: String, required: true },
     email: { type: String, required: true },
     phone: { type: String },

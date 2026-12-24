@@ -58,7 +58,7 @@ export default function MediaUploader({
     [onUpload]
   );
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, accept, maxFiles: 1 });
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, accept, maxSize:4*1024*1024, onDropRejected: () => setError("Choose a supported file up to 4 MB."), maxFiles: 1 });
 
   return (
     <div className="space-y-2">
@@ -66,14 +66,14 @@ export default function MediaUploader({
         {...getRootProps()}
         className={`relative border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200 ${
           isDragActive
-            ? 'border-orange-500/70 bg-orange-500/5'
+            ? 'border-sky-500/70 bg-sky-500/5'
             : 'border-white/15 hover:border-white/30 bg-white/3'
         }`}
       >
         <input {...getInputProps()} />
         <div className="flex flex-col items-center gap-3">
           {uploading ? (
-            <div className="w-8 h-8 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
+            <div className="w-8 h-8 border-2 border-sky-500/30 border-t-sky-500 rounded-full animate-spin" />
           ) : (
             <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
               <Upload className="w-5 h-5 text-slate-400" />
@@ -83,7 +83,7 @@ export default function MediaUploader({
             <p className="text-sm text-slate-300 font-medium">
               {isDragActive ? 'Drop it here!' : label}
             </p>
-            <p className="text-xs text-slate-500 mt-1">JPG, PNG, WEBP, MP4 · max 50MB</p>
+            <p className="text-xs text-slate-500 mt-1">JPG, PNG, WEBP, MP4 · max 4 MB</p>
           </div>
         </div>
       </div>

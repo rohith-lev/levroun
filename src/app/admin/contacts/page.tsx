@@ -9,15 +9,17 @@ import ConfirmDialog from '@/components/admin/ConfirmDialog';
 import toast from 'react-hot-toast';
 
 interface Contact {
-  _id: string; name: string; email: string; phone?: string;
+  _id: string; source?:string; name: string; email: string; phone?: string;
   message: string; status: 'read' | 'unread'; submittedAt: string;
 }
 
 export default function ContactsPage() {
   const [contacts, setContacts] = useState<Contact[]>([]);
+  const [unavailable, unavailableSet] = useState(false);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [pipOnly,filter]=useState(false)
   const [statusFilter, setStatusFilter] = useState('');
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Contact | null>(null);
@@ -25,33 +27,38 @@ export default function ContactsPage() {
   const [deleting, setDeleting] = useState(false);
   const limit = 15;
 
-  const fetchContacts = useCallback(async () => {
+  const fetchContacts = useCallback(async (signal?:AbortSignal) => {
     setLoading(true);
     try {
-      const params = new URLSearchParams({ search, status: statusFilter, page: String(page), limit: String(limit) });
-      const res = await fetch(`/api/admin/contacts?${params}`);
+      const params = new URLSearchParams({ search, source:pipOnly?'pip':'', status: statusFilter, page: String(page), limit: String(limit) });
+      const res = await fetch(`/api/admin/contacts?${params}`,{signal});
       if (!res.ok) {
+        unavailableSet(true);
         setContacts([]);
         setTotal(0);
         setLoading(false);
         return;
       }
       const data = await res.json().catch(() => ({ contacts: [], total: 0 }));
+      if(signal?.aborted)return;
+      unavailableSet(false);
       setContacts(data.contacts ?? []);
       setTotal(data.total ?? 0);
-    } catch (err) {
-      console.error('Fetch contacts error:', err);
+    } catch {
+      if(signal?.aborted)return;
+      unavailableSet(true);
       setContacts([]);
       setTotal(0);
     } finally {
-      setLoading(false);
+      if(!signal?.aborted)setLoading(false);
     }
-  }, [search, statusFilter, page]);
+  }, [search, statusFilter, page,pipOnly]);
 
-  useEffect(() => { fetchContacts(); }, [fetchContacts]);
+  useEffect(() => { const ctrl = new AbortController();const t=setTimeout(()=>fetchContacts(ctrl.signal),180);return ()=>{clearTimeout(t);ctrl.abort()}; }, [fetchContacts]);
 
   async function updateStatus(id: string, status: 'read' | 'unread') {
-    await fetch(`/api/admin/contacts/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) });
+    const ok=await fetch(`/api/admin/contacts/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) }).then(r=>r.ok).catch(()=>false);
+    if(!ok){toast.error("Status could not be saved.");return}
     setContacts(prev => prev.map(c => c._id === id ? { ...c, status } : c));
     toast.success(`Marked as ${status}`);
   }
@@ -59,7 +66,8 @@ export default function ContactsPage() {
   async function handleDelete() {
     if (!deleteTarget) return;
     setDeleting(true);
-    await fetch(`/api/admin/contacts/${deleteTarget}`, { method: 'DELETE' });
+    const removed=await fetch(`/api/admin/contacts/${deleteTarget}`, { method: 'DELETE' }).then(r=>r.ok).catch(()=>false);
+    if(!removed){toast.error('Submission could not be deleted.');setDeleting(false);return}
     setContacts(prev => prev.filter(c => c._id !== deleteTarget));
     setTotal(t => t - 1);
     setDeleteTarget(null); setDeleting(false);
@@ -70,22 +78,23 @@ export default function ContactsPage() {
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto">
-      {/* Toolbar */}
+      {unavailable && <p role="alert" className="text-white">The inbox is unavailable. <button className="underline" onClick={()=>fetchContacts()}>Retry</button></p>}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <input type="text" placeholder="Search by name, email, message…" value={search}
             onChange={e => { setSearch(e.target.value); setPage(1); }}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#0D1117] border border-white/10 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-orange-500/40 transition-colors" />
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#0D1117] border border-white/10 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-sky-500/40 transition-colors" />
         </div>
+        <label className="flex gap-2 items-center text-white"><input type="checkbox" checked={pipOnly} onChange={e=>{filter(e.target.checked);setPage(1)}}/>Pip only</label>
         <select value={statusFilter} onChange={e => { setStatusFilter(e.target.value); setPage(1); }}
-          className="px-4 py-2.5 rounded-xl bg-[#0D1117] border border-white/10 text-sm text-slate-300 focus:outline-none focus:border-orange-500/40">
+          className="px-4 py-2.5 rounded-xl bg-[#0D1117] border border-white/10 text-sm text-slate-300 focus:outline-none focus:border-sky-500/40">
           <option value="">All status</option>
           <option value="unread">Unread</option>
           <option value="read">Read</option>
         </select>
-        <a href="/api/admin/contacts/export"
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-medium hover:bg-orange-500/20 transition-colors">
+        <a download="levroun-enquiries.csv" href="/api/admin/contacts/export"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 text-sm font-medium hover:bg-sky-500/20 transition-colors">
           <Download className="w-4 h-4" /> Export CSV
         </a>
       </div>
@@ -105,14 +114,14 @@ export default function ContactsPage() {
             <tbody>
               {loading ? (
                 <tr><td colSpan={7} className="text-center py-16">
-                  <div className="inline-block w-6 h-6 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
+                  <div className="inline-block w-6 h-6 border-2 border-sky-500/30 border-t-sky-500 rounded-full animate-spin" />
                 </td></tr>
               ) : contacts.length === 0 ? (
                 <tr><td colSpan={7} className="text-center py-16 text-slate-600 text-sm">No submissions found</td></tr>
               ) : contacts.map((c, i) => (
                 <motion.tr key={c._id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.03 }}
                   className="border-b border-white/5 hover:bg-white/3 transition-colors">
-                  <td className="px-4 py-3 font-medium text-white whitespace-nowrap">{c.name}</td>
+                  <td className="px-4 py-3 font-medium text-white whitespace-nowrap">{c.name} {c.source==='pip'&&<span className="text-sky-300"> · Pip</span>}</td>
                   <td className="px-4 py-3 text-slate-400 whitespace-nowrap">{c.email}</td>
                   <td className="px-4 py-3 text-slate-500 whitespace-nowrap">{c.phone ?? '—'}</td>
                   <td className="px-4 py-3 text-slate-400 max-w-[200px]"><p className="truncate">{c.message}</p></td>
@@ -155,11 +164,11 @@ export default function ContactsPage() {
               <div className="col-span-2"><p className="text-xs text-slate-500 mb-1 flex items-center gap-1"><Clock className="w-3 h-3" />Submitted</p><p className="text-sm text-white">{new Date(selected.submittedAt).toLocaleString()}</p></div>
             </div>
             <div><p className="text-xs text-slate-500 mb-1">Message</p>
-              <div className="p-4 rounded-xl bg-white/3 border border-white/10 text-sm text-slate-300 leading-relaxed">{selected.message}</div>
+              <div className="p-4 rounded-xl bg-white/3 border border-white/10 text-sm text-slate-300 leading-relaxed whitespace-pre-wrap break-words">{selected.message}</div>
             </div>
             <div className="flex gap-2 pt-2">
               <button onClick={() => { updateStatus(selected._id, selected.status === 'read' ? 'unread' : 'read'); setSelected(null); }}
-                className="flex-1 py-2 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-medium hover:bg-orange-500/20 transition-colors">
+                className="flex-1 py-2 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-medium hover:bg-sky-500/20 transition-colors">
                 Mark as {selected.status === 'read' ? 'Unread' : 'Read'}
               </button>
               <button onClick={() => { setDeleteTarget(selected._id); setSelected(null); }}

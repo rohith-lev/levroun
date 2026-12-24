@@ -1,25 +1,14 @@
-import { MetadataRoute } from 'next';
+import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/admin/', '/_next/', '/static/'],
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-        disallow: ['/api/', '/admin/'],
-      },
-      {
-        userAgent: 'Bingbot',
-        allow: '/',
-        disallow: ['/api/', '/admin/'],
+        userAgent: "*",
+        allow: ["/","/api/media/"],
+        disallow: ["/api/", "/admin/"],
       },
     ],
-    sitemap: 'https://levroun.com/sitemap.xml',
-    host: 'https://levroun.com',
+    sitemap: "https://www.levroun.com/sitemap.xml",
   };
 }

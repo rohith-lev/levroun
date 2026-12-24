@@ -131,7 +131,7 @@ export default function TestimonialsAdmin() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Testimonials</h1>
+          <h2 className="text-2xl font-bold text-white">Testimonials</h2>
           <p className="text-sm text-slate-400">
             Manage client reviews displayed on the website. When no testimonials exist, sample data is shown automatically.
           </p>
@@ -142,7 +142,7 @@ export default function TestimonialsAdmin() {
             setIsCreating(true);
             setIsEditing(null);
           }}
-          className="flex items-center gap-2 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-sm font-medium transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-lg text-sm font-medium transition-colors"
         >
           <Plus className="w-4 h-4" /> Add Testimonial
         </button>
@@ -178,7 +178,7 @@ export default function TestimonialsAdmin() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="e.g. Rajesh Kumar"
-                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none placeholder:text-slate-600"
+                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none placeholder:text-slate-600"
                   />
                 </div>
                 <div className="space-y-1">
@@ -190,7 +190,7 @@ export default function TestimonialsAdmin() {
                     value={form.role}
                     onChange={(e) => setForm({ ...form, role: e.target.value })}
                     placeholder="e.g. Founder, Managing Director"
-                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none placeholder:text-slate-600"
+                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none placeholder:text-slate-600"
                   />
                 </div>
               </div>
@@ -205,7 +205,7 @@ export default function TestimonialsAdmin() {
                     value={form.company}
                     onChange={(e) => setForm({ ...form, company: e.target.value })}
                     placeholder="e.g. Acme Corp"
-                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none placeholder:text-slate-600"
+                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none placeholder:text-slate-600"
                   />
                 </div>
                 <div className="space-y-1">
@@ -217,7 +217,7 @@ export default function TestimonialsAdmin() {
                     value={form.website}
                     onChange={(e) => setForm({ ...form, website: e.target.value })}
                     placeholder="https://example.com"
-                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none placeholder:text-slate-600"
+                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none placeholder:text-slate-600"
                   />
                 </div>
               </div>
@@ -232,7 +232,7 @@ export default function TestimonialsAdmin() {
                     value={form.image}
                     onChange={(e) => setForm({ ...form, image: e.target.value })}
                     placeholder="https://... (leave blank for initials avatar)"
-                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none placeholder:text-slate-600"
+                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none placeholder:text-slate-600"
                   />
                 </div>
                 <div className="space-y-1">
@@ -244,7 +244,7 @@ export default function TestimonialsAdmin() {
                     min={0}
                     value={form.order}
                     onChange={(e) => setForm({ ...form, order: parseInt(e.target.value) || 0 })}
-                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+                    className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -286,7 +286,7 @@ export default function TestimonialsAdmin() {
                   value={form.story}
                   onChange={(e) => setForm({ ...form, story: e.target.value })}
                   placeholder="What did the client say about working with LEVROUN INDIA?"
-                  className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none placeholder:text-slate-600 resize-none"
+                  className="w-full bg-[#0D1117] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none placeholder:text-slate-600 resize-none"
                 />
               </div>
 
@@ -297,7 +297,7 @@ export default function TestimonialsAdmin() {
                   id="isVisible"
                   checked={form.isVisible}
                   onChange={(e) => setForm({ ...form, isVisible: e.target.checked })}
-                  className="rounded border-white/10 bg-[#0D1117] text-orange-500 focus:ring-orange-500"
+                  className="rounded border-white/10 bg-[#0D1117] text-sky-500 focus:ring-sky-500"
                 />
                 <label htmlFor="isVisible" className="text-sm text-slate-300">
                   Visible on website
@@ -314,7 +314,7 @@ export default function TestimonialsAdmin() {
                 </button>
                 <button
                   type="submit"
-                  className="flex items-center gap-2 px-5 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-sm font-medium transition-colors"
+                  className="flex items-center gap-2 px-5 py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-lg text-sm font-medium transition-colors"
                 >
                   <Save className="w-4 h-4" /> {isEditing ? 'Save Changes' : 'Create Testimonial'}
                 </button>
@@ -327,7 +327,7 @@ export default function TestimonialsAdmin() {
       {/* Testimonial Cards */}
       {loading ? (
         <div className="flex justify-center py-12">
-          <Loader2 className="w-8 h-8 text-orange-500 animate-spin" />
+          <Loader2 className="w-8 h-8 text-sky-500 animate-spin" />
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -349,13 +349,13 @@ export default function TestimonialsAdmin() {
                       className="w-10 h-10 rounded-full object-cover border border-white/20 flex-shrink-0"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 text-white font-bold flex items-center justify-center text-sm flex-shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-sky-500 text-white font-bold flex items-center justify-center text-sm flex-shrink-0">
                       {t.name.charAt(0).toUpperCase()}
                     </div>
                   )}
                   <div className="min-w-0">
                     <h3 className="font-semibold text-white text-sm truncate">{t.name}</h3>
-                    <p className="text-xs text-orange-400 truncate">
+                    <p className="text-xs text-sky-400 truncate">
                       {t.role}
                       {t.company ? <span className="text-slate-400">, {t.company}</span> : null}
                     </p>

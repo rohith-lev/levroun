@@ -23,7 +23,7 @@ const EMPTY: Omit<Popup, '_id'> = {
 
 const TYPE_COLORS: Record<string, string> = {
   internship: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
-  admission: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
+  admission: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
   webinar: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
   discount: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
 };
@@ -38,15 +38,11 @@ export default function PopupsPage() {
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  async function fetchPopups() {
-    setLoading(true);
-    const res = await fetch('/api/admin/popups');
-    const data = await res.json();
-    setPopups(data.popups ?? []);
-    setLoading(false);
-  }
-
-  useEffect(() => { fetchPopups(); }, []);
+  useEffect(()=>{
+    const ctrl=new AbortController();
+    window.fetch("/api/admin/popups",{signal:ctrl.signal}).then(res=>{if(!res.ok)throw Error();return res.json()}).then(data=>{if(!ctrl.signal.aborted)setPopups(data.popups??[])}).catch(()=>{if(!ctrl.signal.aborted)toast.error("Could not load this section.")}).finally(()=>{if(!ctrl.signal.aborted)setLoading(false)});
+    return ()=>ctrl.abort();
+  }, []);
 
   function openCreate() { setEditing(null); setForm(EMPTY); setModalOpen(true); }
   function openEdit(p: Popup) {
@@ -109,12 +105,12 @@ export default function PopupsPage() {
         <label className="text-xs font-medium text-slate-400">{label}</label>
         {opts ? (
           <select value={String(form[key])} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
-            className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40">
+            className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-500/40">
             {opts.map(o => <option key={o} value={o}>{o}</option>)}
           </select>
         ) : (
           <input type={type} value={displayVal} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
-            className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40" />
+            className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-500/40" />
         )}
       </div>
     );
@@ -125,13 +121,13 @@ export default function PopupsPage() {
       <div className="flex items-center justify-between">
         <p className="text-xs text-slate-500">{popups.length} campaign{popups.length !== 1 ? 's' : ''}</p>
         <button onClick={openCreate}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-500 text-white text-sm font-medium hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20">
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 text-white text-sm font-medium hover:bg-sky-600 transition-colors shadow-lg shadow-sky-500/20">
           <Plus className="w-4 h-4" /> New Campaign
         </button>
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-16"><div className="w-8 h-8 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" /></div>
+        <div className="flex justify-center py-16"><div className="w-8 h-8 border-2 border-sky-500/30 border-t-sky-500 rounded-full animate-spin" /></div>
       ) : popups.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-3">
@@ -150,7 +146,7 @@ export default function PopupsPage() {
                 </span>
                 <div className="flex items-center gap-1">
                   <button onClick={() => toggleActive(p)} className="text-slate-500 hover:text-white transition-colors" title="Toggle">
-                    {p.isActive ? <ToggleRight className="w-5 h-5 text-orange-400" /> : <ToggleLeft className="w-5 h-5" />}
+                    {p.isActive ? <ToggleRight className="w-5 h-5 text-sky-400" /> : <ToggleLeft className="w-5 h-5" />}
                   </button>
                   <button onClick={() => openEdit(p)} className="p-1.5 rounded-lg text-slate-500 hover:text-white hover:bg-white/10 transition-colors"><Pencil className="w-3.5 h-3.5" /></button>
                   <button onClick={() => setDeleteTarget(p._id)} className="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-colors"><Trash2 className="w-3.5 h-3.5" /></button>
@@ -176,7 +172,7 @@ export default function PopupsPage() {
           <div className="col-span-full space-y-1.5">
             <label className="text-xs font-medium text-slate-400">Content *</label>
             <textarea value={form.content} onChange={e => setForm(f => ({ ...f, content: e.target.value }))} rows={3}
-              className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40 resize-none" />
+              className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-500/40 resize-none" />
           </div>
           {field('ctaText', 'CTA Button Text *')}
           {field('ctaUrl', 'CTA URL *')}
@@ -188,7 +184,7 @@ export default function PopupsPage() {
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-slate-400">Delay (ms)</label>
               <input type="number" value={form.timerDelay ?? 3000} onChange={e => setForm(f => ({ ...f, timerDelay: Number(e.target.value) }))}
-                className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40" />
+                className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-500/40" />
             </div>
           )}
           {field('startDate', 'Start Date', 'date')}
@@ -196,13 +192,13 @@ export default function PopupsPage() {
           <div className="col-span-full flex items-center justify-between pt-2 border-t border-white/10">
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={form.isActive} onChange={e => setForm(f => ({ ...f, isActive: e.target.checked }))}
-                className="w-4 h-4 rounded accent-orange-500" />
+                className="w-4 h-4 rounded accent-sky-500" />
               <span className="text-sm text-slate-300">Active</span>
             </label>
             <div className="flex gap-2">
               <button onClick={() => setModalOpen(false)} className="px-4 py-2 rounded-xl bg-white/5 text-slate-300 text-sm hover:bg-white/10 transition-colors">Cancel</button>
               <button onClick={handleSave} disabled={saving}
-                className="px-4 py-2 rounded-xl bg-orange-500 text-white text-sm font-medium hover:bg-orange-600 transition-colors disabled:opacity-60 min-w-[80px]">
+                className="px-4 py-2 rounded-xl bg-sky-500 text-white text-sm font-medium hover:bg-sky-600 transition-colors disabled:opacity-60 min-w-[80px]">
                 {saving ? <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : 'Save'}
               </button>
             </div>

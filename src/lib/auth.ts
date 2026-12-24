@@ -16,16 +16,12 @@ export const authOptions: NextAuthOptions = {
         if (!credentials?.email || !credentials?.password) return null;
 
         const email = credentials.email.trim().toLowerCase().slice(0, 254);
-        const password = credentials.password.trim().slice(0, 128);
+        if(credentials.password.length>256 || credentials.email.length>254) return null;
+        const password = credentials.password;
 
-        // Fallback default admin credentials check
-        const defaultEmail = (process.env.ADMIN_EMAIL || 'admin@levroun.com').toLowerCase();
-        const defaultPassword = process.env.ADMIN_PASSWORD || 'Admin@123';
-
-        if (
-          (email === defaultEmail || email === 'admin@levroun.tech') &&
-          password === defaultPassword
-        ) {
+        const defaultEmail=process.env.ADMIN_EMAIL?.trim().toLowerCase()
+        const defaultPassword=process.env.ADMIN_PASSWORD
+        if(defaultPassword && defaultEmail && email===defaultEmail && password===defaultPassword) {
           return {
             id: 'admin-1',
             email: email,
@@ -35,7 +31,7 @@ export const authOptions: NextAuthOptions = {
         }
 
         try {
-          await connectDB();
+          if (!(await connectDB())) return null;
           const admin = await Admin.findOne({ email }).select('+password');
           if (admin) {
             const isValid = await bcrypt.compare(password, admin.password);
@@ -48,15 +44,15 @@ export const authOptions: NextAuthOptions = {
               };
             }
           }
-        } catch (err) {
-          console.error('Auth MongoDB query error:', err);
+        } catch {
+          console.error('Admin sign-in is unavailable.');
         }
 
         return null;
       },
     }),
   ],
-  session: { strategy: 'jwt' },
+  session: { strategy: 'jwt', maxAge: 8*60*60 },
   callbacks: {
     async jwt({ token, user }) {
       if (user) {

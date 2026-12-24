@@ -1,34 +1,19 @@
-import { NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import connectDB from '@/lib/mongodb';
-import Contact from '@/lib/models/Contact';
-
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import connectDB from "@/lib/mongodb";
+import Contact from "@/lib/models/Contact";
+function cell(value:string="") {
+  const text=/^\s*[=+@-]|^[\r\n\t]/.test(value)?"'"+value:value;
+  return '"'+text.replaceAll('"','""')+'"';
+}
 export async function GET() {
-  const session = await getServerSession(authOptions);
-  if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-  await connectDB();
-  const contacts = await Contact.find().sort({ submittedAt: -1 }).lean();
-
-  const csv = [
-    ['Name', 'Email', 'Phone', 'Message', 'Status', 'Submitted At'].join(','),
-    ...contacts.map((c) =>
-      [
-        `"${c.name}"`,
-        `"${c.email}"`,
-        `"${c.phone ?? ''}"`,
-        `"${c.message.replace(/"/g, '""')}"`,
-        c.status,
-        new Date(c.submittedAt).toISOString(),
-      ].join(',')
-    ),
-  ].join('\n');
-
-  return new NextResponse(csv, {
-    headers: {
-      'Content-Type': 'text/csv',
-      'Content-Disposition': `attachment; filename="contacts-${Date.now()}.csv"`,
-    },
-  });
+  if (!(await getServerSession(authOptions))) return Response.json({error:"Unauthorized"},{status:401});
+  try {
+    if(!(await connectDB()))throw Error("Unavailable");
+    const contacts=await Contact.find().sort({submittedAt:-1}).lean();
+    const csv=["Name,Email,Phone,Message,Source,Status,Submitted At",
+      ...contacts.map(c=>[c.name,c.email,c.phone,c.message,c.source||"website",c.status,new Date(c.submittedAt).toISOString()].map(cell).join(","))
+    ].join("\r\n");
+    return new Response("\uFEFF"+csv,{headers:{"Content-Type":"text/csv; charset=utf-8","Content-Disposition":"attachment; filename=levroun-enquiries.csv","Cache-Control":"private, no-store"}});
+  }catch{return Response.json({error:"Enquiry export unavailable"},{status:503});}
 }

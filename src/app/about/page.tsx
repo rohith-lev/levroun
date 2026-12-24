@@ -1,18 +1,19 @@
-'use client';
+﻿import PublicSite from "@/components/PublicSite";
 
-import React from 'react';
-import InzovateAboutSection from '@/components/sections/InzovateAboutSection';
-import InfrastructureSection from '@/components/sections/InfrastructureSection';
-import InzovateTestimonialsSection from '@/components/sections/InzovateTestimonialsSection';
-import InzovateContactSection from '@/components/sections/InzovateContactSection';
+export const dynamic = "force-dynamic";
+export async function generateMetadata() {
 
-export default function AboutPage() {
-  return (
-    <div className="pt-16">
-      <InzovateAboutSection />
-      <InfrastructureSection />
-      <InzovateTestimonialsSection />
-      <InzovateContactSection />
-    </div>
-  );
+  const title = "Company and leadership";
+  const url = "/about";
+  const description = "Meet the leadership team at Levroun India in Erode and learn how software engineering and film production fit into one project.";
+  return {
+    title: title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, images: ["/brand.jpg"] },
+    twitter: { title, description, images: ["/brand.jpg"] },
+  };
+}
+export default function Page() {
+  return <PublicSite page="about" />;
 }

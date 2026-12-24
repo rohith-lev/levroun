@@ -20,11 +20,12 @@ export default function AnalyticsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
-    fetch(`/api/admin/visitors?days=${days}`)
+    const controller=new AbortController();
+    fetch(`/api/admin/visitors?days=${days}`,{signal:controller.signal})
       .then(r => r.json())
       .then(d => { setData(d); setLoading(false); })
-      .catch(() => setLoading(false));
+      .catch(() => {if(!controller.signal.aborted)setLoading(false)});
+    return ()=>controller.abort();
   }, [days]);
 
   const daily = (data?.daily ?? []).map(d => ({ date: d._id.slice(5), visits: d.count }));
@@ -53,15 +54,15 @@ export default function AnalyticsPage() {
       <div className="flex items-center gap-2">
         <span className="text-xs text-slate-500">Date range:</span>
         {[7, 14, 30, 90].map(d => (
-          <button key={d} onClick={() => setDays(d)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${days === d ? 'bg-orange-500/20 text-orange-400 border border-orange-500/30' : 'bg-white/5 text-slate-400 hover:bg-white/10 border border-transparent'}`}>
+          <button key={d} onClick={() => {if(days!==d){setLoading(true);setDays(d)}}}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${days === d ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30' : 'bg-white/5 text-slate-400 hover:bg-white/10 border border-transparent'}`}>
             {d}d
           </button>
         ))}
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-16"><div className="w-8 h-8 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" /></div>
+        <div className="flex justify-center py-16"><div className="w-8 h-8 border-2 border-sky-500/30 border-t-sky-500 rounded-full animate-spin" /></div>
       ) : (
         <div className="space-y-4">
           {/* Line Chart */}

@@ -5,7 +5,7 @@ import connectDB from '@/lib/mongodb';
 import PopupCampaign from '@/lib/models/PopupCampaign';
 
 interface RouteParams {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export async function PATCH(req: NextRequest, { params }: RouteParams) {
@@ -18,7 +18,7 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
   if (body.startDate === '') body.startDate = null;
   if (body.endDate === '') body.endDate = null;
 
-  const popup = await PopupCampaign.findByIdAndUpdate(params.id, body, { new: true });
+  const popup = await PopupCampaign.findByIdAndUpdate((await params).id, body, { new: true });
   if (!popup) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
   return NextResponse.json({ popup });
@@ -29,6 +29,6 @@ export async function DELETE(_req: NextRequest, { params }: RouteParams) {
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   await connectDB();
-  await PopupCampaign.findByIdAndDelete(params.id);
+  await PopupCampaign.findByIdAndDelete((await params).id);
   return NextResponse.json({ ok: true });
 }

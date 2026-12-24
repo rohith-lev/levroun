@@ -37,14 +37,14 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { sessionId, page } = body;
 
-    if (!sessionId || !page) {
+    if (typeof sessionId !== "string" || !sessionId || sessionId.length>128 || typeof page !== "string" || !page.startsWith("/") || page.length>500) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
     const ua = req.headers.get('user-agent') ?? '';
-    const referrer = req.headers.get('referer') ?? '';
+    const referrer = (req.headers.get("referer") || "").split(/[?#]/)[0].slice(0,512);
 
-    await connectDB();
+    if (!(await connectDB().catch(() => null))) return new NextResponse(null, {status:204});
     await Visitor.create({
       sessionId,
       page,
@@ -54,8 +54,8 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ ok: true });
-  } catch (err) {
-    console.error('[Track API]', err);
+  } catch {
+
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

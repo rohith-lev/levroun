@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import {
-  Users, MessageSquare, Megaphone, Building2,
+  Users, MessageSquare, Megaphone, MessagesSquare,
   TrendingUp, Eye, Mail,
 } from 'lucide-react';
 import StatsCard from '@/components/admin/StatsCard';
@@ -22,7 +22,7 @@ interface DashboardData {
     totalContacts: number;
     unreadContacts: number;
     activePopups: number;
-    infraSections: number;
+    pipEnquiries: number;
   };
   charts: {
     dailyVisitors: { _id: string; count: number }[];
@@ -39,7 +39,7 @@ interface DashboardData {
   }[];
 }
 
-const DEVICE_COLORS = ['#f97316', '#3b82f6', '#10b981', '#8b5cf6'];
+const DEVICE_COLORS = ['#28afe4', '#3b82f6', '#10b981', '#8b5cf6'];
 
 const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: { value: number }[]; label?: string }) => {
   if (active && payload && payload.length) {
@@ -59,7 +59,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     fetch('/api/admin/dashboard')
-      .then((r) => r.json())
+      .then((r) => { if(!r.ok) throw Error(); return r.json(); })
       .then((d) => { setData(d); setLoading(false); })
       .catch(() => setLoading(false));
   }, []);
@@ -67,11 +67,12 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-sky-500/30 border-t-sky-500 rounded-full animate-spin" />
       </div>
     );
   }
 
+  if(!data?.stats) return <div role="alert" className="p-6 text-white">The dashboard couldn’t load. Check the database connection or sign in again. <button className="underline" onClick={()=>location.reload()}>Retry</button></div>;
   const stats = data?.stats;
   const charts = data?.charts;
   const recentContacts = data?.recentContacts ?? [];
@@ -100,7 +101,7 @@ export default function DashboardPage() {
         <StatsCard title="Total Contacts" value={stats?.totalContacts ?? 0} delta={`${stats?.unreadContacts ?? 0} unread`} deltaPositive={false} icon={MessageSquare} iconColor="text-emerald-400" delay={0.1} />
         <StatsCard title="Active Campaigns" value={stats?.activePopups ?? 0} icon={Megaphone} iconColor="text-purple-400" delay={0.15} />
         <StatsCard title="Unique Visitors" value={stats?.uniqueVisitors ?? 0} icon={TrendingUp} delay={0.2} />
-        <StatsCard title="Infra Sections" value={stats?.infraSections ?? 0} icon={Building2} iconColor="text-teal-400" delay={0.25} />
+        <StatsCard title="Pip enquiries" value={stats?.pipEnquiries ?? 0} icon={MessagesSquare} iconColor="text-teal-400" delay={0.25} />
       </div>
 
       {/* Charts Row */}
@@ -125,10 +126,10 @@ export default function DashboardPage() {
                 <Line
                   type="monotone"
                   dataKey="visits"
-                  stroke="#f97316"
+                  stroke="#28afe4"
                   strokeWidth={2}
-                  dot={{ fill: '#f97316', r: 3 }}
-                  activeDot={{ r: 5, fill: '#f97316' }}
+                  dot={{ fill: '#28afe4', r: 3 }}
+                  activeDot={{ r: 5, fill: '#28afe4' }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -206,7 +207,7 @@ export default function DashboardPage() {
                   contentStyle={{ background: '#1a2235', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, fontSize: 12 }}
                   cursor={{ fill: 'rgba(255,255,255,0.03)' }}
                 />
-                <Bar dataKey="visits" fill="#f97316" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="visits" fill="#28afe4" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           ) : (
@@ -227,7 +228,7 @@ export default function DashboardPage() {
             <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
               Recent Submissions
             </h3>
-            <a href="/admin/contacts" className="text-xs text-orange-400 hover:text-orange-300 transition-colors">
+            <a href="/admin/contacts" className="text-xs text-sky-400 hover:text-sky-300 transition-colors">
               View all →
             </a>
           </div>
@@ -235,8 +236,8 @@ export default function DashboardPage() {
             <div className="space-y-3">
               {recentContacts.map((c) => (
                 <div key={c._id} className="flex items-start gap-3 p-3 rounded-lg bg-white/3 hover:bg-white/5 transition-colors">
-                  <div className="w-7 h-7 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-3.5 h-3.5 text-orange-400" />
+                  <div className="w-7 h-7 rounded-full bg-sky-500/20 flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-3.5 h-3.5 text-sky-400" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">

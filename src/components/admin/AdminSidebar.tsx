@@ -18,6 +18,8 @@ import {
 import { signOut } from 'next-auth/react';
 
 const navItems = [
+ {href:'/admin/pip',label:'Pip knowledge',icon:MessageSquareQuote},
+ {href:'/admin/site',label:'Website editor',icon:Building2},
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/contacts', label: 'Contacts', icon: MessageSquare },
   { href: '/admin/testimonials', label: 'Testimonials', icon: MessageSquareQuote },

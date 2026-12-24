@@ -26,15 +26,11 @@ export default function MediaPage() {
   const [deleting, setDeleting] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
 
-  async function fetchAssets() {
-    setLoading(true);
-    const res = await fetch('/api/admin/media');
-    const data = await res.json();
-    setAssets(data.assets ?? []);
-    setLoading(false);
-  }
-
-  useEffect(() => { fetchAssets(); }, []);
+  useEffect(()=>{
+    const ctrl=new AbortController();
+    window.fetch("/api/admin/media",{signal:ctrl.signal}).then(res=>{if(!res.ok)throw Error();return res.json()}).then(data=>{if(!ctrl.signal.aborted)setAssets(data.assets??[])}).catch(()=>{if(!ctrl.signal.aborted)toast.error("Could not load this section.")}).finally(()=>{if(!ctrl.signal.aborted)setLoading(false)});
+    return ()=>ctrl.abort();
+  }, []);
 
   const onDrop = useCallback(async (files: File[]) => {
     setUploading(true);
@@ -59,7 +55,8 @@ export default function MediaPage() {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: { 'image/jpeg': ['.jpg','.jpeg'], 'image/png': ['.png'], 'image/webp': ['.webp'], 'video/mp4': ['.mp4'] },
-    maxSize: 50 * 1024 * 1024,
+    maxSize: 4 * 1024 * 1024,
+    onDropRejected: () => toast.error("Use a JPG, PNG, WebP or MP4 up to 4 MB."),
   });
 
   function copyUrl(url: string) {
@@ -72,7 +69,7 @@ export default function MediaPage() {
   async function handleDelete() {
     if (!deleteTarget) return;
     setDeleting(true);
-    await fetch(`/api/admin/media/${deleteTarget}`, { method: 'DELETE' });
+    const result=await fetch(`/api/admin/media/${deleteTarget}`, { method: "DELETE" }); if(!result.ok){setDeleting(false);setDeleteTarget(null);toast.error(result.status===409?"Used by a saved page or previous release":"Unable to delete");return}
     setAssets(prev => prev.filter(a => a._id !== deleteTarget));
     setDeleteTarget(null); setDeleting(false);
     toast.success('File deleted');
@@ -82,11 +79,11 @@ export default function MediaPage() {
     <div className="space-y-5 max-w-7xl mx-auto">
       {/* Drop Zone */}
       <div {...getRootProps()}
-        className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${isDragActive ? 'border-orange-500/70 bg-orange-500/5' : 'border-white/15 hover:border-white/25 bg-white/3'}`}>
+        className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${isDragActive ? 'border-sky-500/70 bg-sky-500/5' : 'border-white/15 hover:border-white/25 bg-white/3'}`}>
         <input {...getInputProps()} />
         <div className="flex flex-col items-center gap-3">
           {uploading ? (
-            <div className="w-8 h-8 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
+            <div className="w-8 h-8 border-2 border-sky-500/30 border-t-sky-500 rounded-full animate-spin" />
           ) : (
             <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
               <Upload className="w-5 h-5 text-slate-400" />
@@ -94,7 +91,7 @@ export default function MediaPage() {
           )}
           <div>
             <p className="text-sm text-slate-300 font-medium">{isDragActive ? 'Drop files here!' : 'Drop files or click to upload'}</p>
-            <p className="text-xs text-slate-500 mt-1">JPG · PNG · WEBP · MP4 · max 50MB per file</p>
+            <p className="text-xs text-slate-500 mt-1">JPG · PNG · WEBP · MP4 · max 4 MB per file</p>
           </div>
         </div>
       </div>
@@ -104,7 +101,7 @@ export default function MediaPage() {
 
       {/* Grid */}
       {loading ? (
-        <div className="flex justify-center py-16"><div className="w-8 h-8 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" /></div>
+        <div className="flex justify-center py-16"><div className="w-8 h-8 border-2 border-sky-500/30 border-t-sky-500 rounded-full animate-spin" /></div>
       ) : assets.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-slate-600 text-sm">
           No files uploaded yet

@@ -5,6 +5,7 @@ import AdminSessionProvider from '@/components/admin/AdminSessionProvider';
 import AdminShell from '@/components/admin/AdminShell';
 
 export const metadata: Metadata = {
+  robots:{index:false,follow:false},
   title: 'LEVROUN CMS | Admin Control Center',
   description: 'LEVROUN INDIA Central Management System',
 };

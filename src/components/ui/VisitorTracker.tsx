@@ -5,10 +5,10 @@ import { usePathname } from 'next/navigation';
 
 function getOrCreateSessionId(): string {
   try {
-    let id = sessionStorage.getItem('inzovate_session');
+    let id = sessionStorage.getItem('levroun_session');
     if (!id) {
       id = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-      sessionStorage.setItem('inzovate_session', id);
+      sessionStorage.setItem('levroun_session', id);
     }
     return id;
   } catch {
@@ -20,6 +20,7 @@ export default function VisitorTracker() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (navigator.doNotTrack === "1") return;
     const sessionId = getOrCreateSessionId();
     fetch('/api/track', {
       method: 'POST',

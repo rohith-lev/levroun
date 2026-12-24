@@ -7,7 +7,7 @@ export const revalidate = 0;
 
 // Public endpoint - no auth needed
 export async function GET() {
-  await connectDB();
+  if (!(await connectDB().catch(() => null))) return NextResponse.json({ popup: null });
   const now = new Date();
   // Start of current day for end-date comparisons (to ensure campaigns remain active through their end date)
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());

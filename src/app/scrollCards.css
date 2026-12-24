@@ -1,0 +1,512 @@
+﻿.li > section#industries {
+  padding: 0;
+  perspective: none;
+  overflow: visible;
+}
+.li > section#industries.scrollSteps,
+.li > section#process.scrollSteps {
+  min-height: 285svh;
+}
+#industries .stepStage {
+  position: relative;
+  min-height: 100svh;
+  padding: 62px var(--pad) 85px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+}
+#industries.scrollSteps .stepStage {
+  position: sticky;
+  top: 0;
+}
+.industryLane {
+  position: absolute;
+  top: 28px;
+  left: 4%;
+  right: 4%;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    #4fb6d9 0 5px,
+    transparent 5px 10px
+  );
+}
+.li .stepStage .skipSteps {
+  position: absolute;
+  right: var(--pad);
+  top: 48px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  color: #064e74;
+  font-weight: 600;
+}
+.li #process .skipSteps {
+  top: 6px;
+}
+.li #process .stepStage {
+  padding-block: 52px 78px;
+}
+.li #industries h2 {
+  margin: 10px 0 14px;
+  font-size: clamp(36px, 4.7vw, 85px);
+}
+#industries .industryIntro {
+  margin: 0 0 18px;
+  font-size: 18px;
+}
+#industries .industries {
+  margin: 0;
+  transform: none;
+  gap: 4vw;
+}
+#industries article {
+  padding: 24px;
+}
+#industries article h3 {
+  margin: 12px 0;
+  font-size: clamp(24px, 2.4vw, 44px);
+}
+#industries article p {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+#industries button {
+  min-height: 46px;
+}
+#industries article a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #industries.scrollSteps article {
+    animation: stepIn 0.36s ease-out both;
+  }
+  #industries.scrollSteps .backwards article {
+    animation-name: stepBack;
+  }
+}
+.li .companyMap > a:not(.watchStory) {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  min-height: 48px;
+}
+.li.page-media-production > .filmLinks {
+  padding-inline: var(--pad);
+  margin: 24px 0;
+  overflow: visible;
+}
+.li .prep button span {
+  border: 2px solid #426484;
+  border-radius: 5px;
+}
+.li :is(.capRow, .capRow p) {
+  text-decoration: none;
+}
+.li .capRow h3 {
+  color: #08648a;
+}
+.li :is(button, a):focus-visible {
+  outline: 3px solid #006b9e;
+  outline-offset: 3px;
+}
+.li .voices:not(:has(blockquote)):before {
+  display: none;
+}
+body .foot {
+  padding-bottom: 110px;
+}
+body .pipChat {
+  z-index: 80;
+}
+@media (max-width: 760px) {
+  .li > section#industries.scrollSteps,
+  .li > section#process.scrollSteps {
+    min-height: 250svh;
+  }
+  .li #industries .stepStage {
+    padding-block: 57px 72px;
+  }
+  .li .stepStage .skipSteps {
+    top: 43px;
+    font-size: 12px;
+    min-height: 40px;
+  }
+  .li .stepStage > small,
+  .li #process article small {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .li #industries h2,
+  .li #process h2 {
+    font-size: clamp(29px, 8vw, 42px);
+    line-height: 1.04;
+    margin: 12px 0;
+  }
+  #industries .industryIntro {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+  #industries .industries {
+    display: block;
+  }
+  #industries .industries > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  #industries .industries button,
+  .li #process button {
+    font-size: 14px;
+    line-height: 1.2;
+    min-height: 44px;
+    padding: 5px;
+    letter-spacing: 0;
+  }
+  #industries .industries button {
+    border-radius: 9px;
+    white-space: normal;
+  }
+  #industries article {
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 16px;
+  }
+  #industries article > svg {
+    float: right;
+    width: 28px;
+    height: 28px;
+  }
+  #industries article h3 {
+    font-size: 21px;
+    margin: 0 0 7px;
+    line-height: 1.1;
+  }
+  #industries article p {
+    font-size: 15px;
+    line-height: 1.38;
+    margin: 0;
+  }
+  #industries article a {
+    font-size: 14px;
+  }
+  .li .flight .selectors button {
+    width: 64px;
+    height: 46px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px;
+  }
+  .li .flight .selectors button span {
+    display: block;
+    font-size: 10px;
+    color: inherit;
+    letter-spacing: -0.03em;
+  }
+  .li .flight .selectors button svg {
+    width: 17px;
+    height: 17px;
+  }
+  .li .flight .selectors {
+    right: 1%;
+    border-radius: 20px;
+  }
+  .li .flight .engine {
+    left: 36%;
+  }
+}
+@media (max-width: 420px) {
+  .li #process .process > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .li #process .process button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    white-space: nowrap;
+    padding: 2px 0;
+    font-size: 14px;
+  }
+  .li #process .process button span {
+    width: 32px;
+    height: 32px;
+    flex: none;
+  }
+  .li #process article {
+    margin-top: 12px;
+  }
+  .li #process .stepStage {
+    padding-block: 46px 74px;
+  }
+}
+.li.page-founder .castRoom {
+  padding-bottom: 22px;
+}
+.li.page-founder > section#leaders {
+  padding: 0;
+  overflow: visible;
+  perspective: none;
+  background: linear-gradient(#edfbff, #fff);
+}
+#leaders.scrollSteps {
+  min-height: 305svh;
+}
+#leaders .leaderStage {
+  position: relative;
+  min-height: 100svh;
+  padding: 60px var(--pad) 94px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#leaders.scrollSteps .leaderStage {
+  position: sticky;
+  top: 0;
+}
+#leaders .cast {
+  width: fit-content;
+  margin: 0;
+}
+#leaders .cast button {
+  padding: 9px 18px;
+}
+#leaders .cast small {
+  display: inline;
+  margin-left: 12px;
+}
+#leaders .skipLeaders {
+  position: absolute;
+  right: var(--pad);
+  top: 68px;
+  font-size: 14px;
+  color: #084776;
+}
+#leaders article:not([hidden]) {
+  margin-top: 24px;
+  gap: 6vw;
+}
+#leaders article[hidden] {
+  display: none;
+}
+#leaders figure {
+  max-width: min(380px, 45svh);
+}
+#leaders figure img {
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+#leaders article h2 {
+  font-size: clamp(38px, 5vw, 88px);
+  margin: 12px 0;
+}
+#leaders article p {
+  font-size: clamp(16px, 1.4vw, 22px);
+  margin: 12px 0;
+  line-height: 1.45;
+}
+#leaders .leaderScene:after {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: 32px;
+  background: linear-gradient(
+    90deg,
+    #0994c3 calc(var(--step-progress, 0) * 100%),
+    #c9e8fa 0
+  );
+}
+.foot .legalIDs {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  font: normal 500 14px/1.6 system-ui;
+  color: #163859;
+  border-top: 1px solid #aacfe2;
+  padding: 24px 0;
+  overflow-wrap: anywhere;
+}
+.legalIDs strong {
+  font-size: 18px;
+  width: 100%;
+}
+@media (max-width: 760px) {
+  #leaders .leaderStage {
+    padding: 49px var(--pad) 88px;
+  }
+  #leaders .skipLeaders {
+    top: 63px;
+    font-size: 12px;
+  }
+  #leaders article:not([hidden]) {
+    display: block;
+    margin-top: 10px;
+  }
+  #leaders figure {
+    width: min(34vw, 17svh);
+    margin: 0 auto 9px;
+  }
+  #leaders figcaption {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+  #leaders article h2 {
+    font-size: 30px;
+    margin: 4px 0;
+  }
+  #leaders article p {
+    font-size: 15px;
+    line-height: 1.35;
+    margin: 8px 0;
+  }
+  #leaders .interests {
+    gap: 4px;
+  }
+  #leaders .interests span {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  #leaders .castActions {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  #leaders .castActions a {
+    font-size: 13px;
+  }
+  #leaders .leaderScene:after {
+    margin-top: 10px;
+  }
+  .foot .legalIDs {
+    display: grid;
+    gap: 6px;
+    padding-right: 8px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #leaders.scrollSteps article:not([hidden]) {
+    animation: leaderIn 0.6s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  #leaders.scrollSteps .backwards article:not([hidden]) {
+    animation-name: leaderOut;
+  }
+  @keyframes leaderIn {
+    from {
+      opacity: 0.2;
+      transform: perspective(1100px) translateY(34px) rotateX(-7deg);
+    }
+  }
+  @keyframes leaderOut {
+    from {
+      opacity: 0.2;
+      transform: perspective(1100px) translateY(-34px) rotateX(7deg);
+    }
+  }
+}
+.li
+  .storyPhoto:is(
+    [data-photo="video-production-Example.webp"],
+    [data-photo="media-production-Scene5.webp"],
+    [data-photo="insights-Notes.webp"]
+  ) {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  filter: drop-shadow(0 18px 15px #051f4929);
+}
+.li .storyPhoto[data-photo="video-production-Example.webp"] img {
+  clip-path: polygon(
+    27% 40%,
+    29% 35%,
+    34% 31%,
+    42% 31%,
+    45% 25%,
+    55% 25%,
+    58% 28%,
+    59% 35%,
+    63% 37%,
+    65% 42%,
+    66% 55%,
+    65% 66%,
+    63% 69%,
+    60% 72%,
+    48% 72%,
+    44% 69%,
+    29% 70%,
+    27% 67%
+  );
+  object-fit: fill;
+  width: 100%;
+  height: 100%;
+  transform: translateX(7%) scale(1.95);
+}
+.li.video-production
+  .widescreen:has([data-photo="video-production-Example.webp"]) {
+  background: none;
+  max-width: 620px;
+  margin: 32px auto;
+}
+.li.video-production .widescreen [data-photo="video-production-Example.webp"] {
+  border: none;
+  aspect-ratio: 1.5;
+}
+.li .storyPhoto[data-photo="media-production-Scene5.webp"] img {
+  clip-path: polygon(
+    0 19%,
+    41% 16%,
+    54% 19%,
+    61% 25%,
+    62% 52%,
+    55% 53%,
+    51% 65%,
+    88% 77%,
+    82% 90%,
+    7% 68%,
+    15% 55%,
+    44% 62%,
+    44% 40%,
+    0 40%
+  );
+  object-fit: fill;
+}
+.li .storyPhoto[data-photo="insights-Notes.webp"] img {
+  clip-path: polygon(7% 66%, 76% 37%, 97% 27%, 100% 28%, 100% 100%, 20% 100%);
+  object-fit: fill;
+  transform: translateY(-13%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .li .storyPhoto[data-photo] img {
+    transition:
+      scale 0.5s,
+      rotate 0.6s;
+  }
+  .li .storyPhoto[data-photo]:is(:hover, :active) img {
+    rotate: -2deg;
+    scale: 1.055;
+  }
+}
+
+.li.video-production
+  .widescreen:has([data-photo="video-production-Example.webp"]) {
+  background: radial-gradient(ellipse, #c0eaff, transparent 70%);
+  max-width: 620px;
+  margin: 32px auto;
+}
+.li.video-production
+  .widescreen
+  [data-photo="video-production-Example.webp"]
+  img {
+  transform: translateX(7%) scale(2);
+}
+.motion[data-clear="false"]:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,11 +1,13 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
+import { useRouter } from "next/navigation";
 import { signIn } from 'next-auth/react';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, AlertCircle, Loader2, Shield } from 'lucide-react';
 
 export default function AdminLoginPage() {
+  const router=useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -20,15 +22,15 @@ export default function AdminLoginPage() {
     const result = await signIn('credentials', {
       email,
       password,
-      redirect: false,
-    });
+      redirect:false,
+    }).catch(()=>null);
 
     setLoading(false);
 
-    if (result?.error) {
+    if (!result?.ok || result?.error) {
       setError('Invalid email or password. Please try again.');
     } else {
-      window.location.href = '/admin/dashboard';
+      router.replace('/admin/dashboard');router.refresh();
     }
   }
 

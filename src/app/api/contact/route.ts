@@ -1,40 +1,23 @@
-import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import Contact from '@/lib/models/Contact';
+import connectDB from "@/lib/mongodb";
+import { limited } from "@/lib/pip";
+import Contact from "@/lib/models/Contact";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function sanitize(str: string, maxLen: number): string {
-  return String(str).trim().slice(0, maxLen).replace(/<[^>]*>/g, '');
-}
-
+const bad = (error: string,status = 400) => Response.json({error},{status});
 export async function POST(req: Request) {
+  if (!req.headers.get("content-type")?.startsWith("application/json")) return bad("Expected JSON",415);
+  if (Number(req.headers.get("content-length")) > 18000) return bad("Please shorten your brief.",413);
+  if (limited(req,"website-lead",8)) return bad("Please wait a minute before trying again.",429);
+  const data = await req.json().catch(()=>null);
+  const field = (key:string) => typeof data?.[key] === "string" ? data[key].trim() as string : "";
+  const name = field("name"), email = field("email").toLowerCase(), phone=field("phone"), message=field("message"),id=field("id");
+  if (!name || name.length > 100 || email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ||
+      phone.length>30 || !message || message.length>2000 || (id && !/^[a-f0-9]{24}$/.test(id))) return bad("Check your name, email and project brief.");
   try {
-    await connectDB();
-    const body = await req.json();
-
-    const name    = sanitize(body.name    ?? '', 100);
-    const email   = sanitize(body.email   ?? '', 254);
-    const phone   = sanitize(body.phone   ?? '', 30);
-    let message   = sanitize(body.message ?? '', 2000);
-
-    if (!name || !email) {
-      return NextResponse.json({ error: 'Name and email are required' }, { status: 400 });
-    }
-
-    if (!EMAIL_REGEX.test(email)) {
-      return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
-    }
-
-    if (!message) {
-      message = 'Inquiry submitted via website form.';
-    }
-
-    const contact = await Contact.create({ name, email, phone, message });
-
-    return NextResponse.json({ success: true, data: { id: contact._id } }, { status: 201 });
-  } catch (error: unknown) {
-    console.error('Contact API error:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  }
+    if (!(await connectDB())) throw Error("Unavailable");
+    const lead={name,email,phone,message,source:"website" as const};
+    const contact=id ? await Contact.findOneAndUpdate(
+      {_id:id,...lead},{$setOnInsert:lead},{upsert:true,returnDocument:"after",runValidators:true}
+    ) : await Contact.create(lead);
+    return Response.json({success:true,data:{id:contact._id},reference:String(contact._id).slice(-8).toUpperCase()},{status:201});
+  } catch {return bad("We couldn’t save your enquiry. Please retry or contact the team directly.",503);}
 }

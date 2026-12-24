@@ -6,6 +6,7 @@ import AdminTopbar from '@/components/admin/AdminTopbar';
 import { usePathname } from 'next/navigation';
 
 const pageTitles: Record<string, string> = {
+ '/admin/pip':'Pip knowledge', '/admin/site':'Website editor', '/admin/testimonials':'Testimonials',
   '/admin/dashboard': 'Dashboard',
   '/admin/contacts': 'Contact Submissions',
   '/admin/analytics': 'Analytics',

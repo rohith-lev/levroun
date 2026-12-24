@@ -25,15 +25,11 @@ export default function InfrastructurePage() {
   const [saving, setSaving] = useState(false);
   const [dragIdx, setDragIdx] = useState<number | null>(null);
 
-  async function fetch() {
-    setLoading(true);
-    const res = await window.fetch('/api/admin/infrastructure');
-    const data = await res.json();
-    setSections(data.sections ?? []);
-    setLoading(false);
-  }
-
-  useEffect(() => { fetch(); }, []);
+  useEffect(()=>{
+    const ctrl=new AbortController();
+    window.fetch("/api/admin/infrastructure",{signal:ctrl.signal}).then(res=>{if(!res.ok)throw Error();return res.json()}).then(data=>{if(!ctrl.signal.aborted)setSections(data.sections??[])}).catch(()=>{if(!ctrl.signal.aborted)toast.error("Could not load this section.")}).finally(()=>{if(!ctrl.signal.aborted)setLoading(false)});
+    return ()=>ctrl.abort();
+  }, []);
 
   function openCreate() { setEditing(null); setForm({ ...EMPTY_SECTION, order: sections.length }); setModalOpen(true); }
   function openEdit(s: Section) { setEditing(s); setForm({ section: s.section, title: s.title, description: s.description, images: s.images, videoUrl: s.videoUrl ?? '', order: s.order, isVisible: s.isVisible }); setModalOpen(true); }
@@ -94,13 +90,13 @@ export default function InfrastructurePage() {
       <div className="flex items-center justify-between">
         <p className="text-xs text-slate-500">{sections.length} section{sections.length !== 1 ? 's' : ''} · drag to reorder</p>
         <button onClick={openCreate}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-500 text-white text-sm font-medium hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20">
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 text-white text-sm font-medium hover:bg-sky-600 transition-colors shadow-lg shadow-sky-500/20">
           <Plus className="w-4 h-4" /> Add Section
         </button>
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-16"><div className="w-8 h-8 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" /></div>
+        <div className="flex justify-center py-16"><div className="w-8 h-8 border-2 border-sky-500/30 border-t-sky-500 rounded-full animate-spin" /></div>
       ) : sections.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <p className="text-slate-500 text-sm">No infrastructure sections yet.</p>
@@ -110,7 +106,7 @@ export default function InfrastructurePage() {
           {sections.map((s, i) => (
             <motion.div key={s._id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
               draggable onDragStart={() => onDragStart(i)} onDragOver={e => onDragOver(e, i)} onDragEnd={onDragEnd}
-              className={`bg-[#0D1117] border rounded-xl p-4 flex items-center gap-4 cursor-grab active:cursor-grabbing transition-all ${dragIdx === i ? 'border-orange-500/40 shadow-lg shadow-orange-500/10' : 'border-white/10 hover:border-white/20'}`}>
+              className={`bg-[#0D1117] border rounded-xl p-4 flex items-center gap-4 cursor-grab active:cursor-grabbing transition-all ${dragIdx === i ? 'border-sky-500/40 shadow-lg shadow-sky-500/10' : 'border-white/10 hover:border-white/20'}`}>
               <GripVertical className="w-4 h-4 text-slate-600 flex-shrink-0" />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-0.5">
@@ -147,23 +143,23 @@ export default function InfrastructurePage() {
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-slate-400">Section Key *</label>
               <input value={form.section} onChange={e => setForm(f => ({ ...f, section: e.target.value }))} placeholder="e.g. labs, library"
-                className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40" />
+                className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-500/40" />
             </div>
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-slate-400">Title *</label>
               <input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40" />
+                className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-500/40" />
             </div>
           </div>
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-slate-400">Description</label>
             <textarea value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={3}
-              className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40 resize-none" />
+              className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-500/40 resize-none" />
           </div>
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-slate-400">Video URL (YouTube embed or direct)</label>
             <input value={form.videoUrl ?? ''} onChange={e => setForm(f => ({ ...f, videoUrl: e.target.value }))}
-              className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/40" />
+              className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-500/40" />
           </div>
           <div className="space-y-2">
             <label className="text-xs font-medium text-slate-400">Upload Images</label>
@@ -182,13 +178,13 @@ export default function InfrastructurePage() {
             )}
           </div>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={form.isVisible} onChange={e => setForm(f => ({ ...f, isVisible: e.target.checked }))} className="w-4 h-4 rounded accent-orange-500" />
+            <input type="checkbox" checked={form.isVisible} onChange={e => setForm(f => ({ ...f, isVisible: e.target.checked }))} className="w-4 h-4 rounded accent-sky-500" />
             <span className="text-sm text-slate-300">Visible on website</span>
           </label>
           <div className="flex gap-2 pt-2 border-t border-white/10">
             <button onClick={() => setModalOpen(false)} className="px-4 py-2 rounded-xl bg-white/5 text-slate-300 text-sm hover:bg-white/10 transition-colors">Cancel</button>
             <button onClick={handleSave} disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-500 text-white text-sm font-medium hover:bg-orange-600 transition-colors disabled:opacity-60">
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 text-white text-sm font-medium hover:bg-sky-600 transition-colors disabled:opacity-60">
               {saving ? <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <><Save className="w-3.5 h-3.5" />Save</>}
             </button>
           </div>

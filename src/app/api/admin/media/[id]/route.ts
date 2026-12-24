@@ -3,11 +3,10 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import connectDB from '@/lib/mongodb';
 import MediaAsset from '@/lib/models/MediaAsset';
-import { unlink } from 'fs/promises';
-import path from 'path';
+import {collection} from "@/lib/site";
 
 interface RouteParams {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export async function DELETE(_req: NextRequest, { params }: RouteParams) {
@@ -15,16 +14,9 @@ export async function DELETE(_req: NextRequest, { params }: RouteParams) {
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   await connectDB();
-  const asset = await MediaAsset.findByIdAndDelete(params.id);
+  const doc=await (await collection()).findOne({key:"main"});if(JSON.stringify(doc).includes("/api/media/"+(await params).id))return NextResponse.json({error:"Used in a saved page or previous release"},{status:409});
+  const asset = await MediaAsset.findByIdAndDelete((await params).id);
   if (!asset) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-
-  // Delete file from disk
-  try {
-    const filePath = path.join(process.cwd(), 'public', asset.url);
-    await unlink(filePath);
-  } catch {
-    // File may already be deleted, continue
-  }
 
   return NextResponse.json({ ok: true });
 }

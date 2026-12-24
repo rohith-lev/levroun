@@ -1,0 +1,1071 @@
+.journey,
+.wake {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 24;
+}
+.traveller {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+  z-index: 25;
+}
+.traveller svg {
+  position: absolute;
+  width: 66px;
+  height: 60px;
+  left: -33px;
+  top: -30px;
+  transform: perspective(180px) rotateX(var(--bank));
+  filter: drop-shadow(-3px 6px 3px #1e548b33);
+}
+.journey:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #24abe4;
+  transform-origin: left;
+  transform: scaleX(var(--distance, 0));
+}
+.motion {
+  position: fixed;
+  left: 14px;
+  bottom: 18px;
+  right: auto;
+  z-index: 35;
+  background: white;
+  box-shadow: 0 6px 16px #0a376318;
+}
+.atlas {
+  transform-origin: 50% 50%;
+  transform: translate3d(0, calc(var(--spread, 0) * min(7vh, 58px)), 0)
+    scale(calc(1 + var(--spread, 0) * 0.045));
+}
+.atlas i {
+  position: absolute;
+  top: 47%;
+  left: 72%;
+  width: 7px;
+  height: 7px;
+  background: #018dcc;
+  box-shadow: 0 0 0 5px #00aeed23;
+  border-radius: 50%;
+  animation: pulse 3.8s infinite;
+}
+.atlas i:nth-child(2) {
+  left: 22%;
+  top: 32%;
+  animation-delay: -1s;
+}
+.atlas i:nth-child(3) {
+  left: 50%;
+  top: 23%;
+  animation-delay: -2s;
+}
+.atlas i:nth-child(4) {
+  left: 86%;
+  top: 75%;
+  animation-delay: -3s;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 10px #00aeed00;
+  }
+}
+.flight {
+  --size: min(17.5vw, 307px);
+}
+.engine {
+  top: 54%;
+  left: 74%;
+  transform: translate(-50%, -50%) translateY(calc(var(--spread, 0) * 32px));
+}
+.engine:before {
+  top: 100%;
+  width: 185%;
+  left: -48%;
+}
+.deck {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+@keyframes float {
+  to {
+    translate: 0 -9px;
+  }
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 18%;
+  pointer-events: auto;
+  /* Selection interpolates translate. Scroll owns transform. */
+  translate: var(--x) var(--y) var(--z);
+  transform: translate3d(
+      calc(var(--side, 0) * var(--spread, 0) * 8%),
+      calc(var(--side, 0) * var(--spread, 0) * 7%),
+      0
+    )
+    rotateX(calc(51deg - var(--spread, 0) * 9deg)) rotateZ(-34deg);
+  box-shadow:
+    -1px 2px #b0f0ff,
+    -3px 5px #74c4ec,
+    -5px 8px #358bc2,
+    -7px 11px #184575,
+    -14px 26px 36px #19528e40;
+}
+.sheet:before {
+  position: absolute;
+  content: "";
+  inset: 5%;
+  border: 1.5px solid #ffffffbd;
+  border-radius: 15%;
+}
+.sheet svg {
+  width: 48%;
+  height: 48%;
+  filter: drop-shadow(1px 3px 1px #0b033820);
+}
+.sheet:hover,
+.sheet:focus-visible {
+  filter: brightness(1.04);
+}
+.material0 {
+  background: linear-gradient(118deg, #a4e1ff, #fff 48%, #a9e5ff);
+  color: #0b1655;
+}
+.material1 {
+  background: linear-gradient(130deg, #9beaff, #25b3ee 52%, #1387c8);
+  color: white;
+}
+.material2 {
+  background: linear-gradient(135deg, #3565b4, #0c1955 72%, #233e9d);
+  color: #b3edff;
+}
+.slot0 {
+  --side: -1;
+  --x: -48%;
+  --y: -39%;
+  --z: 48px;
+}
+.slot1 {
+  --x: 0%;
+  --y: 0%;
+  --z: 0px;
+}
+.slot2 {
+  --side: 1;
+  --x: 48%;
+  --y: 39%;
+  --z: -48px;
+}
+.slot1 svg,
+.slot2 svg {
+  translate: 20% 12%;
+  width: 40%;
+  height: 40%;
+}
+.selectors {
+  position: absolute;
+  display: flex;
+  pointer-events: auto;
+  left: 74%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  gap: 6px;
+  padding: 4px;
+  background: #ffffffbb;
+  border: 1px solid white;
+  border-radius: 36px;
+}
+.selectors button {
+  font-size: 14px;
+  padding: 12px 18px;
+  border-radius: 32px;
+  min-height: 44px;
+}
+.selectors button[aria-pressed="true"] {
+  background: #0b0338;
+  color: white;
+}
+.li > section:not(.hero) {
+  perspective: 1300px;
+  position: relative;
+}
+.li
+  > section:not(.hero)
+  > :is(h2, h1, .profile, .process, .columns, details, .team) {
+  animation: none;
+  transform-origin: center top;
+  transform: translateY(calc((1 - var(--arrival, 1)) * 16px))
+    rotateX(calc((1 - var(--arrival, 1)) * 2deg));
+  opacity: calc(0.56 + var(--arrival, 1) * 0.44);
+}
+.li > section:not(.hero) > small {
+  animation: none;
+  display: block;
+  transform: translateX(calc((1 - var(--arrival, 1)) * min(4vw, 42px)));
+}
+.li .hero {
+  padding-bottom: 14vw;
+}
+.li #process,
+.li #contact {
+  background:
+    radial-gradient(ellipse at 98% 96%, #c3edff, transparent 64%),
+    linear-gradient(white, #eefaff);
+}
+.daylight #company {
+  background: linear-gradient(#eefaff, #fff 42%);
+}
+.foot {
+  padding-bottom: 105px;
+}
+.pip {
+  position: fixed;
+  right: 19px;
+  bottom: 14px;
+  z-index: 65;
+  width: 72px;
+  height: 72px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  border-radius: 50%;
+}
+.pip:active {
+  cursor: grabbing;
+}
+.pip svg {
+  animation: float 2.8s ease-in-out alternate infinite;
+  filter: drop-shadow(0 7px 6px #0b22583b);
+  pointer-events: none;
+}
+.pip:hover svg,
+.pip:focus-visible svg {
+  transform: rotate(9deg) scale(1.08);
+}
+.pip .wing,
+.pip .blink {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.pip .blink {
+  animation: blink 4.4s infinite;
+}
+.pip:hover .wing,
+.pip:active .wing {
+  animation: flap 0.24s infinite alternate;
+}
+@keyframes blink {
+  0%,
+  90%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  93% {
+    transform: scaleY(0.06);
+  }
+}
+@keyframes flap {
+  to {
+    transform: scaleY(-0.85);
+  }
+}
+.pipChat {
+  position: fixed;
+  z-index: 70;
+  width: min(360px, 100vw - 20px);
+  height: min(486px, 100dvh - 20px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #bfdef2;
+  background: white;
+  color: #0b0338;
+  box-shadow: 0 16px 66px #09245733;
+  border-radius: 24px;
+  overflow: hidden;
+  font-size: 15px;
+}
+.pipChat header,
+.pipChat form,
+.topics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+}
+.pipChat header {
+  background: #e4f7ff;
+  justify-content: space-between;
+}
+.pipChat small {
+  display: block;
+  color: #40556b;
+}
+.pipChat [role="log"] {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+.pipChat p {
+  padding: 12px 15px;
+  margin: 0 20px 12px 0;
+  border-radius: 16px 16px 16px 3px;
+  background: #f0f6fb;
+  overflow-wrap: anywhere;
+}
+.pipChat .mine {
+  margin: 0 0 12px auto;
+  width: fit-content;
+  max-width: 90%;
+  background: #0b1450;
+  color: white;
+  border-radius: 16px 16px 3px 16px;
+}
+.pipChat a {
+  display: block;
+  color: #006795;
+  text-decoration: underline;
+  margin-top: 8px;
+}
+.pipChat header button,
+.pipChat form button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.pipChat form button {
+  background: #0b0338;
+  color: white;
+}
+.topics {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.topics button {
+  border-radius: 30px;
+  padding: 8px 11px;
+  font-size: 13px;
+  background: #e1f5ff;
+}
+.pipChat form {
+  border-top: 1px solid #deecf5;
+}
+.pipChat input {
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+}
+.flight-paused :is(.li, .pip) * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 980px) {
+  .flight {
+    --size: 18vw;
+  }
+  .selectors button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .flight {
+    --size: min(30vw, 156px);
+    height: clamp(280px, 85vw, 440px);
+  }
+  .engine {
+    left: 53%;
+    top: 50%;
+  }
+  .selectors {
+    bottom: 0;
+    left: 50%;
+    gap: 2px;
+  }
+  .selectors button {
+    padding: 9px 12px;
+  }
+  .li .hero {
+    padding-top: clamp(302px, 91vw, 470px);
+    padding-bottom: 62px;
+  }
+  .pip {
+    right: 6px;
+    bottom: 9px;
+    width: 65px;
+    height: 65px;
+  }
+  .motion {
+    left: 7px;
+    bottom: 12px;
+  }
+  .atlas i {
+    width: 4px;
+    height: 4px;
+  }
+  .journey .traveller svg {
+    width: 54px;
+    height: 52px;
+    left: -27px;
+    top: -26px;
+  }
+  .pipChat {
+    top: auto !important;
+    bottom: 10px;
+    left: 50% !important;
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pip *,
+  .flight * {
+    animation: none !important;
+  }
+  .motion {
+    display: none;
+  }
+}
+.pipChat .topics button:last-child,
+.pipChat .promptLead {
+  background: #0b1753;
+  color: white;
+}
+.pipChat .promptLead {
+  display: block;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+}
+.pipChat [role="log"] small {
+  display: block;
+  color: #426077;
+  margin-top: 6px;
+}
+.pipChat .pipBrief {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+.pipBrief h3 {
+  font-weight: 650;
+  font-size: 18px;
+}
+.pipBrief label,
+.pipBrief p {
+  display: block;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.pipBrief :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  border: 1px solid #b8cce0;
+  border-radius: 9px;
+  color: #10153c;
+  background: white;
+  padding: 9px;
+  margin-top: 4px;
+  font-size: 16px;
+}
+.pipBrief > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  bottom: -12px;
+  background: white;
+  padding: 8px 0;
+}
+.pipChat .pipBrief button {
+  width: auto;
+  border-radius: 24px;
+  padding: 0 17px;
+}
+.pipChat .pipBrief button:first-child {
+  color: #153059;
+  background: #e6f6ff;
+}
+.pipBrief a {
+  text-decoration: underline;
+}
+.pipChat button:disabled {
+  opacity: 0.55;
+}
+.pip {
+  width: 102px;
+  height: 102px;
+  right: 16px;
+  bottom: 7px;
+  transform-origin: 50% 94%;
+}
+.pip svg {
+  overflow: visible;
+  animation: breathing 3s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.pip:before {
+  content: "";
+  position: absolute;
+  inset: auto 15% 1%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #11295138, transparent 69%);
+}
+.pip:is(.falling, .carried):before {
+  opacity: 0;
+}
+.pip .eyes {
+  transform: translate(var(--pupil-x, 0), var(--pupil-y, 0));
+  transition: transform 0.09s linear;
+}
+.pip .paw,
+.pip .arm {
+  transform-box: fill-box;
+  transition: transform 0.18s ease;
+}
+.pip .paw {
+  transform-origin: 50% 10%;
+}
+.pip .arm.one {
+  transform-origin: 88% 52%;
+}
+.pip .arm.two {
+  transform-origin: 12% 52%;
+}
+.pip:is(.carried, .falling) .arm.one {
+  transform: rotate(68deg);
+}
+.pip:is(.carried, .falling) .arm.two {
+  transform: rotate(-68deg);
+}
+.pip:is(.carried, .falling) .paw.one {
+  transform: rotate(73deg) translateY(6px);
+}
+.pip:is(.carried, .falling) .paw.two {
+  transform: rotate(-73deg) translateY(6px);
+}
+.pip.carried svg {
+  animation: swing 0.65s ease-in-out infinite alternate;
+  transform-origin: 50% 10%;
+}
+.pip.running .paw {
+  animation: stepPip 0.32s infinite ease-in-out;
+}
+.pip.running .arm {
+  animation: stepPip 0.32s infinite ease-in-out reverse;
+}
+.pip.running .two {
+  animation-delay: -0.16s;
+}
+.pip.running svg {
+  animation: hop 0.16s infinite alternate ease-out;
+}
+.pip[aria-expanded="true"] svg {
+  animation: none;
+  transform: none;
+}
+@keyframes breathing {
+  50% {
+    transform: scaleY(0.964) scaleX(1.02);
+  }
+}
+@keyframes swing {
+  from {
+    transform: rotate(-9deg) translateY(4px);
+  }
+  to {
+    transform: rotate(9deg) translateY(4px);
+  }
+}
+@keyframes stepPip {
+  0%,
+  100% {
+    transform: rotate(-42deg);
+  }
+  50% {
+    transform: rotate(42deg);
+  }
+}
+@keyframes hop {
+  from {
+    transform: translateY(1px) rotate(var(--lean));
+  }
+  to {
+    transform: translateY(-7px) rotate(var(--lean));
+  }
+}
+.pipChat {
+  max-height: calc(100dvh - 20px);
+}
+.pipChat header {
+  flex-shrink: 0;
+}
+.pipChat .topics {
+  padding: 7px 12px;
+}
+.pipChat .topics button {
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .pip {
+    width: 84px;
+    height: 84px;
+  }
+  .foot {
+    padding-bottom: 116px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pip * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.pip .raised {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 94%;
+  transform: scaleY(0.4);
+  transition:
+    opacity 0.09s,
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1.4);
+}
+.pip:is(.carried, .falling) .raised {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.pip:is(.carried, .falling) .arm {
+  opacity: 0;
+}
+.pip:is(.carried, .falling) .paw.one {
+  transform: translate(-5px, -2px) rotate(82deg) translateY(6px);
+}
+.pip:is(.carried, .falling) .paw.two {
+  transform: translate(5px, -2px) rotate(-82deg) translateY(6px);
+}
+.pip .panda .arm {
+  transform-origin: 50% 10%;
+}
+.pip .panda .pandaHead {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  transition: transform 0.28s ease;
+}
+.pip:hover .pandaHead,
+.pip[aria-expanded="true"] .pandaHead {
+  transform: rotate(-5deg);
+}
+.pip.carried .pandaHead,
+.pip.falling .pandaHead {
+  transform: rotate(0deg);
+}
+.pip .panda .eyes {
+  transition: transform 0.11s ease-out;
+}
+.pip .panda .blink {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pip .panda * {
+    transition: none !important;
+  }
+}
+.panda :is(.feet, .sprig, .snore, .helloPaw, .expressions > g) {
+  display: none;
+}
+.panda .expressions {
+  filter: drop-shadow(0 0 2px #44ddffaa);
+}
+.pip:is([data-pose], .carried, .falling, .running) .eyes {
+  display: none;
+}
+.pip[data-pose="wave"] .wink,
+.pip.running .happy,
+.pip[data-pose="sit"] .curious,
+.pip[data-pose="sleep"] :is(.snore, .dream),
+.pip:is([data-pose="bamboo"], [data-pose="wake"]) .yum,
+.pip:is(.carried, .falling) .wow,
+.pip:is([data-pose="wave"], [data-pose="wake"]) .helloPaw,
+.pip:is([data-pose="sit"], [data-pose="sleep"], [data-pose="bamboo"]) .feet,
+.pip[data-pose="bamboo"] .sprig {
+  display: inline;
+}
+.pip:is([data-pose="wave"], [data-pose="wake"]) .arm.two,
+.pip:is([data-pose="sit"], [data-pose="sleep"], [data-pose="bamboo"]) .paw {
+  opacity: 0;
+}
+.pip .helloPaw {
+  transform-origin: 84px 70px;
+  animation: waveHello 0.56s infinite ease-in-out alternate;
+}
+.pip[data-pose] .pandaHead {
+  animation: tiltHead 2.4s ease-in-out infinite alternate;
+}
+.pip .feet {
+  animation: foldFeet 0.36s ease-out both;
+  transform-origin: 55px 101px;
+}
+.pip:is([data-pose="sit"], [data-pose="bamboo"]) .pandaHead {
+  translate: 0 6px;
+}
+.pip[data-pose="sit"] .curious {
+  animation: peek 3.2s ease-in-out infinite;
+}
+.pip[data-pose="sleep"] svg {
+  animation: nap 3s infinite ease-in-out;
+}
+.pip[data-pose="sleep"] .pandaHead {
+  animation: nod 3s ease-in-out infinite;
+}
+.pip .snore text {
+  animation: floatZ 2.6s infinite ease-out;
+  opacity: 0;
+}
+.pip .snore text + text {
+  animation-delay: 0.8s;
+}
+.pip .sprig {
+  animation: snack 1.75s infinite ease-in-out;
+  transform-origin: 53px 79px;
+}
+.pip[data-pose="bamboo"] .pandaHead {
+  animation: nibble 1.75s ease-in-out infinite;
+}
+@keyframes waveHello {
+  from {
+    transform: rotate(-19deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+@keyframes tiltHead {
+  0% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes foldFeet {
+  from {
+    transform: translateY(-7px) scale(0.5);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes peek {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25%,
+  42% {
+    transform: translateX(3px);
+  }
+  60%,
+  85% {
+    transform: translateX(-3px);
+  }
+}
+@keyframes nap {
+  0%,
+  100% {
+    transform: scaleY(0.88);
+  }
+  50% {
+    transform: scaleY(0.94);
+  }
+}
+@keyframes nod {
+  0%,
+  100% {
+    transform: translateY(16px) rotate(-13deg);
+  }
+  50% {
+    transform: translateY(11px) rotate(-9deg);
+  }
+}
+@keyframes floatZ {
+  0% {
+    opacity: 0;
+    transform: translate(-5px, 11px);
+  }
+  30%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(2px, -12px);
+  }
+}
+@keyframes snack {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  36%,
+  60% {
+    transform: translate(-4px, -11px) rotate(17deg);
+  }
+  48% {
+    transform: translate(-3px, -9px) rotate(14deg);
+  }
+}
+@keyframes nibble {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+  36%,
+  60% {
+    transform: rotate(-4deg) translateY(4px);
+  }
+  48% {
+    transform: rotate(-4deg) translateY(1px);
+  }
+}
+
+.panda .dashLed {
+  opacity: 0;
+  animation: dashFlash 2.1s ease-in-out infinite;
+}
+.panda .openLed {
+  animation: openFlash 2.1s ease-in-out infinite;
+}
+@keyframes dashFlash {
+  0%,
+  19%,
+  42%,
+  100% {
+    opacity: 0;
+  }
+  23%,
+  38% {
+    opacity: 1;
+  }
+}
+@keyframes openFlash {
+  0%,
+  19%,
+  42%,
+  100% {
+    opacity: 1;
+  }
+  23%,
+  38% {
+    opacity: 0;
+  }
+}
+
+.pipChat .chatFace {
+  width: 56px;
+  height: 42px;
+  flex: none;
+  --read-y: 4px;
+}
+.pipChat header > div {
+  flex: 1;
+}
+.chatFace .eyes {
+  transition: transform 0.14s ease-out;
+}
+[data-mood="reading"] .panda .eyes {
+  transform: translate(var(--read-x, 0px), var(--read-y, -4px));
+}
+:is([data-mood="thinking"], [data-mood="reply"]) .panda .eyes {
+  display: none;
+}
+[data-mood="thinking"] .panda .ponder,
+[data-mood="reply"] .panda .happy {
+  display: inline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-mood="thinking"] .ponder circle {
+    animation: pipDot 0.84s infinite ease-in-out;
+  }
+  [data-mood="thinking"] .ponder circle:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  [data-mood="thinking"] .ponder circle:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+  [data-mood="thinking"] .pandaHead {
+    animation: pipPonder 1.6s infinite alternate ease-in-out;
+    transform-origin: 55px 52px;
+  }
+  [data-mood="reply"] .pandaHead {
+    animation: pipJoy 0.48s ease-out;
+    transform-origin: 55px 60px;
+  }
+}
+@keyframes pipDot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.45;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@keyframes pipPonder {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes pipJoy {
+  35% {
+    transform: translateY(-4px) rotate(5deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(-3deg);
+  }
+}
+
+.pip[data-welcome] .panda :is(.eyes, .arm.two) {
+  display: none;
+}
+.pip[data-welcome] .panda :is(.happy, .helloPaw) {
+  display: inline;
+}
+.pip .pipWelcome {
+  --bubble-width: min(192px, 100vw - 24px);
+  --half: calc(var(--bubble-width) / 2);
+  --shift: clamp(
+    calc(12px + var(--half) - var(--pet-x, 50vw)),
+    0px,
+    calc(100vw - 12px - var(--half) - var(--pet-x, 50vw))
+  );
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: calc(50% - var(--half) + var(--shift));
+  box-sizing: border-box;
+  width: var(--bubble-width);
+  padding: 12px 10px 14px;
+  background: white;
+  color: #273858;
+  border: 1px solid #c4e4f6;
+  border-radius: 23px;
+  box-shadow: 0 9px 25px #12395a22;
+  font:
+    500 14px/1.45 system-ui,
+    sans-serif;
+  text-align: center;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+  transform-origin: calc(50% - var(--shift)) bottom;
+}
+.pipWelcome strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -0.4px;
+  color: #0b1550;
+}
+.pipWelcome::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: white;
+  bottom: -8px;
+  left: calc(50% - 7px - var(--shift));
+  transform: rotate(45deg);
+  border: solid #c4e4f6;
+  border-width: 0 1px 1px 0;
+}
+.pipWelcome:hover strong {
+  color: #0079ae;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.flight-paused) .pipWelcome {
+    animation: pipHello 4.8s both;
+  }
+}
+@keyframes pipHello {
+  0% {
+    opacity: 0;
+    transform: translateY(7px) scale(0.82);
+  }
+  8% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  13%,
+  91% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.95);
+  }
+}
+
+.pip .pipHi {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  margin-left: -44px;
+  width: 88px;
+  padding: 9px 0;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid #c4e4f6;
+  color: #101846;
+  font:
+    700 17px/1.25 system-ui,
+    sans-serif;
+  box-shadow: 0 6px 20px #12395a21;
+  cursor: pointer;
+}
+.pipHi span {
+  color: #0088bc;
+}
+.pipHi:after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 38px;
+  width: 10px;
+  height: 10px;
+  background: white;
+  transform: rotate(45deg);
+  border: solid #c4e4f6;
+  border-width: 0 1px 1px 0;
+}
+.pip:is([data-pose="wave"], [data-pose="wake"]):not([data-welcome]) .pipHi {
+  display: block;
+  animation: pipHello 2.4s both;
+}

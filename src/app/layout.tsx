@@ -1,54 +1,79 @@
+import { site } from "@/lib/site";
+async function Registration() {
+  const d = await site();
+  return (
+    <address className="legalIDs">
+      <strong>Levroun India Private Limited</strong>
+      <span>CIN · U62099TZ2026PTC041097</span>
+      <span>GSTIN · {d.gstin}</span>
+      <span>DPIIT recognised startup · DIPP297116</span>
+    </address>
+  );
+}
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./studio.css";
+import "./cinema.css";
+import "./journey.css";
+import "./altitude.css";
+import "./destinations.css";
+import "./photo.css";
+import "./creative.css";
+import "./aboutPromo.css";
+import "./scrollCards.css";
+import "./serviceFlight.css";
+import "./studioEdition.css";
 import MainLayout from "@/layouts/MainLayout";
 import Script from "next/script";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const editorial=localFont({ src:"./fonts/Newsreader.woff2",style:"italic",weight:"200 800",variable:"--font-editorial",display:"swap",preload:false });
+const inter = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://levroun.com'),
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
+  metadataBase: new URL("https://www.levroun.com"),
   title: {
-    default: 'LEVROUN INDIA | Custom Software, AI Solutions & Digital Products',
-    template: '%s | LEVROUN INDIA'
+    default: "LEVROUN INDIA | Software & Media Production in Erode",
+    template: "%s | LEVROUN INDIA",
   },
   description:
-    'LEVROUN INDIA — Building custom software, AI solutions, and in-house digital products for startups and enterprises. Based in Erode, Tamil Nadu. Building What\'s Next.',
-  keywords: [
-    'LEVROUN INDIA',
-    'Levroun',
-    'Custom Software Development Erode',
-    'IT Company Erode',
-    'Software Company Tamil Nadu',
-    'AI Automation',
-    'Cloud DevOps',
-    'Web Development',
-    'Mobile App Development',
-    'SmartOps AI',
-    'AI Solutions India',
-    'SaaS Development Tamil Nadu',
-    'Enterprise Software India',
-    'Building What\'s Next'
-  ],
-  authors: [{ name: 'LEVROUN INDIA' }],
-  creator: 'LEVROUN INDIA',
-  publisher: 'LEVROUN INDIA',
-  alternates: { canonical: 'https://levroun.com' },
+    "LEVROUN INDIA — Building software, websites and brand films for startups and enterprises. Based in Erode, Tamil Nadu. Building What's Next.",
+  authors: [{ name: "LEVROUN INDIA" }],
+  creator: "LEVROUN INDIA",
+  publisher: "LEVROUN INDIA",
+
   openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: 'https://levroun.com',
-    siteName: 'LEVROUN INDIA',
-    title: 'LEVROUN INDIA | Custom Software, AI & Digital Products',
+    type: "website",
+    locale: "en_IN",
+    url: "https://www.levroun.com",
+    siteName: "LEVROUN INDIA",
+    title: "LEVROUN INDIA | Software & Media Production in Erode",
     description:
-      'Building What\'s Next. LEVROUN INDIA crafts custom software, AI automation, cloud infrastructure, and scalable digital products for ambitious businesses.',
-    images: [{ url: '/image/levroun-logo.png', width: 1200, height: 630, alt: 'LEVROUN INDIA' }]
+      "Building What's Next. LEVROUN INDIA crafts custom software, AI automation, and media production for ambitious businesses.",
+    images: [
+      {
+        url: "/image/levroun-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "LEVROUN INDIA",
+      },
+    ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'LEVROUN INDIA | Building What\'s Next',
-    description: 'Custom software, AI solutions, and digital products for startups and enterprises. Erode, Tamil Nadu.',
-    images: ['/image/levroun-logo.png']
+    card: "summary_large_image",
+    title: "LEVROUN INDIA | Building What's Next",
+    description:
+      "Custom software, AI solutions, and media production for startups and enterprises. Erode, Tamil Nadu.",
+    images: ["/image/levroun-logo.png"],
   },
   robots: {
     index: true,
@@ -56,133 +81,97 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1
-    }
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
-  category: 'technology',
-  classification: 'IT & Software Engineering',
-  referrer: 'origin-when-cross-origin',
-  formatDetection: { email: false, address: false, telephone: false }
+  category: "technology",
+  classification: "IT & Software Engineering",
+  referrer: "origin-when-cross-origin",
+  formatDetection: { email: false, address: false, telephone: false },
 };
 
-export default function RootLayout({
-  children
+export default async function RootLayout({
+  children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'LEVROUN INDIA',
-    alternateName: ['Levroun', 'Levroun India'],
-    url: 'https://levroun.com',
-    logo: 'https://levroun.com/image/levroun-logo.png',
-    image: 'https://levroun.com/image/levroun-logo.png',
-    description:
-      'LEVROUN INDIA — Building custom software, AI solutions, and in-house digital products for startups and enterprises. Based in Erode, Tamil Nadu. Building What\'s Next.',
-    foundingDate: '2025',
-    legalName: 'LEVROUN INDIA',
-    address: [
+  const origin = "https://www.levroun.com";
+  const business = await site();
+  const entity = {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        '@type': 'PostalAddress',
-        addressLocality: 'Erode',
-        addressRegion: 'Tamil Nadu',
-        addressCountry: 'IN'
-      }
-    ],
-    contactPoint: [
+        "@type": "Organization",
+        "@id": origin + "/#company",
+        name: "Levroun India",
+        legalName: "Levroun India Private Limited",
+        telephone: business.phone,
+        email: business.email,
+        taxID: business.gstin,
+        identifier: [
+          {
+            "@type": "PropertyValue",
+            propertyID: "CIN",
+            value: "U62099TZ2026PTC041097",
+          },
+          {
+            "@type": "PropertyValue",
+            propertyID: "DPIIT",
+            value: "DIPP297116",
+          },
+        ],
+        sameAs: [
+          "https://www.linkedin.com/company/levroun-india/",
+          "https://www.instagram.com/levroun.india/",
+          "https://www.goodfirms.co/company/levroun-india-private-limited",
+        ],
+        url: origin + "/",
+        logo: origin + "/brand.jpg",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Erode",
+          addressRegion: "Tamil Nadu",
+          addressCountry: "IN",
+        },
+        areaServed: ["Erode", "Coimbatore", "Salem"],
+        knowsAbout: [
+          "Software development",
+          "Corporate film production",
+          "Web development",
+          "Mobile app development",
+          "Business automation",
+          "Content creation",
+          "Social media handling",
+          "Reels and post shooting",
+          "Podcast hosting",
+          "Rebranding",
+        ],
+      },
       {
-        '@type': 'ContactPoint',
-        telephone: '+91-89398-06110',
-        contactType: 'customer service',
-        areaServed: 'IN',
-        availableLanguage: ['English', 'Tamil']
-      }
+        "@type": "WebSite",
+        "@id": origin + "/#site",
+        name: "Levroun India",
+        url: origin + "/",
+        inLanguage: "en-IN",
+        publisher: { "@id": origin + "/#company" },
+      },
     ],
-    email: 'support@levroun.com',
-    telephone: ['+91 8939806110', '+91 9344709730'],
-    sameAs: [
-      'https://levroun.com',
-      'https://in.linkedin.com/company/levroun-india',
-      'https://www.instagram.com/levroun.india/'
-    ]
   };
-
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'LEVROUN INDIA',
-    url: 'https://levroun.com',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://levroun.com/services?q={search_term_string}',
-      'query-input': 'required name=search_term_string'
-    }
-  };
-
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'LEVROUN INDIA',
-    image: 'https://levroun.com/image/levroun-logo.png',
-    url: 'https://levroun.com',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Erode',
-      addressRegion: 'Tamil Nadu',
-      addressCountry: 'IN'
-    },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '17:30'
-      }
-    ],
-    telephone: ['+91 8939806110', '+91 9344709730'],
-    email: 'support@levroun.com',
-    priceRange: '₹₹₹'
-  };
-
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(entity).replace(/</g, "\\u003c"),
+          }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-
-        {/* Geo tags */}
-        <meta name="geo.region" content="IN-TN" />
-        <meta name="geo.placename" content="Erode, Tamil Nadu" />
-        <meta name="geo.position" content="11.3410;77.7172" />
-        <meta name="ICBM" content="11.3410, 77.7172" />
-
-        {/* Language & mobile tags */}
-        <meta httpEquiv="content-language" content="en-IN" />
-        <meta name="language" content="English" />
-        <meta name="HandheldFriendly" content="True" />
-        <meta name="MobileOptimized" content="320" />
-        <meta name="revisit-after" content="3 days" />
-
-        {/* Preconnect for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className={`${inter.variable} font-sans`}>
-        <MainLayout>{children}</MainLayout>
+      <body className={`${inter.variable} ${editorial.variable} font-sans`}>
+        <MainLayout registration={<Registration />}>{children}</MainLayout>
 
         {process.env.NEXT_PUBLIC_GTM_ID &&
-          process.env.NEXT_PUBLIC_GTM_ID !== 'GTM-XXXXXXX' && (
+          process.env.NEXT_PUBLIC_GTM_ID !== "GTM-XXXXXXX" && (
             <Script id="gtm" strategy="afterInteractive">
               {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${process.env.NEXT_PUBLIC_GTM_ID}');`}
             </Script>

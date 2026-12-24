@@ -1,0 +1,209 @@
+﻿.li > section#services {
+  padding: 0;
+  overflow: visible;
+  perspective: none;
+  background: linear-gradient(#f2fbff, #fff);
+}
+.serviceTrack.scrollSteps {
+  min-height: 510svh;
+}
+.serviceStage {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 54px var(--pad) 100px;
+  position: relative;
+  overflow: clip;
+}
+.scrollSteps .serviceStage {
+  position: sticky;
+  top: 0;
+}
+.serviceBar,
+.serviceNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.serviceBar a {
+  font-size: 14px;
+  color: #075d80;
+  font-weight: 600;
+}
+.li #services .serviceShow h2 {
+  font-size: clamp(36px, 4vw, 76px);
+  margin: 14px 0 3svh;
+  line-height: 1.02;
+}
+.serviceShow article {
+  display: grid;
+  grid-template-columns: 53% 1fr;
+  gap: 5vw;
+  align-items: center;
+}
+.li .serviceShow article .storyPhoto {
+  height: min(42svh, 30vw);
+  aspect-ratio: auto;
+  margin: 0;
+  border-radius: 16px 64px 16px 16px;
+  box-shadow: 0 20px 45px #1025541c;
+}
+.li .serviceShow article .storyPhoto img {
+  object-position: center;
+}
+.li .serviceShow article h3 {
+  font-size: clamp(34px, 3.6vw, 72px);
+  margin: 14px 0;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+.li .serviceShow article p {
+  font-size: clamp(17px, 1.35vw, 24px);
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+.serviceNav {
+  max-width: 490px;
+  margin: 4svh auto 0;
+}
+.serviceNav select,
+.serviceNav button {
+  border: 1px solid #99c8e6;
+  border-radius: 40px;
+  color: #100e42;
+  background: white;
+  font-weight: 600;
+  height: 46px;
+}
+.serviceNav select {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+}
+.serviceNav button {
+  flex: none;
+  width: 46px;
+  font-size: 22px;
+}
+.serviceNav button:disabled {
+  opacity: 0.4;
+}
+#services .directory {
+  margin: 0 var(--pad);
+  padding: 22px 0;
+}
+#services .directory > summary {
+  cursor: pointer;
+  font-size: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scrollSteps .serviceShow article {
+    animation: stepIn 0.46s ease-out both;
+  }
+  .scrollSteps .serviceShow.backwards article {
+    animation-name: stepBack;
+  }
+  .scrollSteps .serviceShow article img {
+    animation: cameraPush 0.85s ease-out both;
+  }
+  @keyframes cameraPush {
+    from {
+      scale: 1.14;
+    }
+    to {
+      scale: 1;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .serviceTrack.scrollSteps {
+    min-height: 440svh;
+  }
+  .serviceStage {
+    padding: 46px var(--pad) 88px;
+  }
+  .serviceShow article {
+    display: block;
+  }
+  .li .serviceShow article .storyPhoto {
+    height: clamp(110px, 22svh, 220px);
+    margin-bottom: 12px;
+    border-radius: 12px 36px 12px 12px;
+  }
+  .li #services .serviceShow h2 {
+    font-size: clamp(26px, 7vw, 38px);
+    margin: 9px 0 14px;
+  }
+  .li .serviceShow article h3 {
+    font-size: clamp(24px, 6vw, 32px);
+    margin: 6px 0;
+  }
+  .li .serviceShow article p {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+  .li .serviceShow small {
+    font-size: 11px;
+    letter-spacing: 0.03em;
+  }
+  .li .serviceShow .cta {
+    min-height: 42px;
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+  .serviceNav {
+    margin-top: 13px;
+    gap: 5px;
+  }
+  .serviceNav select {
+    font-size: 13px;
+    padding: 0 5px;
+  }
+}
+.li .regional {
+  margin: 60px auto;
+  clear: both;
+  max-width: 100%;
+  text-align: left;
+}
+.li .regional .briefGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 22px;
+  margin: 32px 0;
+}
+.li .regional article {
+  padding: 26px;
+  border-radius: 22px;
+  background: #eff9ff;
+  color: #090735;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-width: 0;
+}
+.li .regional article h3 {
+  margin: 12px 0;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  line-height: 1.14;
+}
+.li .regional article p {
+  font-size: 17px;
+  margin: 0 0 20px;
+  line-height: 1.55;
+}
+.li .regional article > a {
+  margin-top: auto;
+  color: #075878;
+  font-weight: 600;
+}
+.li .searchGuide p[lang="ta"] {
+  font: 500 17px/1.85 system-ui;
+  color: #154361;
+  margin: 26px 0;
+  padding-left: 18px;
+  border-left: 3px solid #0ca8dc;
+}

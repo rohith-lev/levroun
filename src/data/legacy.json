@@ -1,0 +1,39 @@
+{
+  "cities": [
+    "bhavani",
+    "erode",
+    "perundurai",
+    "chithode",
+    "gobichettipalayam",
+    "tiruppur",
+    "coimbatore",
+    "kangeyam",
+    "dharapuram",
+    "salem",
+    "namakkal",
+    "tiruchengode",
+    "karur",
+    "dindigul",
+    "nilgiris",
+    "chennai",
+    "madurai",
+    "trichy",
+    "vellore",
+    "hosur",
+    "dharmapuri"
+  ],
+  "old": [
+    "web-development",
+    "app-development",
+    "uiux-design",
+    "seo-services",
+    "startup-solutions",
+    "saas-development",
+    "digital-branding",
+    "ai-solutions",
+    "software-consulting",
+    "cloud-devops",
+    "cybersecurity",
+    "erp-solutions"
+  ]
+}

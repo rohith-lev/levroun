@@ -18,7 +18,7 @@ export default function StatsCard({
   delta,
   deltaPositive = true,
   icon: Icon,
-  iconColor = 'text-orange-400',
+  iconColor = 'text-sky-400',
 }: Props) {
   return (
     <div className="bg-[#0D1117] border border-white/10 rounded-xl p-5 hover:border-white/20 transition-colors group">

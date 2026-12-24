@@ -1,0 +1,430 @@
+﻿.li.creativePage > section.premiere,
+.li.creativePage > section.creativeBody {
+  width: 100%;
+  max-width: none;
+  padding: clamp(36px, 5vw, 90px) 7vw;
+  background: linear-gradient(150deg, #fff 15%, #e2f7ff);
+  overflow: clip;
+}
+.li.creativePage > section.creativeBody {
+  background: white;
+}
+.li.creativePage .premiere .backMedia {
+  display: inline-block;
+  margin-bottom: 3vw;
+  font-weight: 600;
+  color: #076f98;
+}
+.li.creativePage .premiere h1 {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(42px, 5.7vw, 110px);
+  line-height: 1.01;
+  letter-spacing: -0.063em;
+  color: #0a0939;
+  overflow-wrap: anywhere;
+}
+.li.creativePage .premiere p,
+.li.creativePage .creativeBody p {
+  font-size: clamp(17px, 1.4vw, 24px);
+  margin: 18px 0;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+.creativePage .sceneButtons,
+.creativePage .screenFooter,
+.creativePage .brandTitle,
+.planningSteps,
+.viewBar {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.creativePage .sceneButtons {
+  justify-content: flex-start;
+  margin-top: 28px;
+  font-weight: 600;
+}
+.creativePage :is(.editorial, .calendar, .vertical, .onair, .brandBoard) {
+  display: grid;
+  align-items: center;
+  gap: 6vw;
+  grid-template-columns: 1fr 1fr;
+}
+.creativePage .premiere .storyPhoto {
+  margin: 0;
+  box-shadow: 0 24px 60px #19397122;
+}
+.li.creativePage .sceneExample h2 {
+  font-size: clamp(27px, 2.7vw, 58px);
+  letter-spacing: -0.045em;
+  margin: 12px 0;
+}
+.li.creativePage .sceneExample p {
+  font-size: 17px;
+}
+.creativePage .editorial hr {
+  margin: 38px 0;
+  border-color: #98b6d0;
+}
+.li.creativePage .editorial h1 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  font-size: clamp(50px, 6.7vw, 123px);
+}
+.creativePage .paper {
+  padding: 14px;
+  background: white;
+  box-shadow:
+    0 19px 48px #00275023,
+    12px 12px #96e1fc;
+  rotate: 3deg;
+}
+.creativePage .paper .storyPhoto {
+  aspect-ratio: 4/5;
+  border-radius: 0;
+}
+.li.creativePage .screening h1 {
+  text-align: center;
+  font-size: clamp(42px, 5.6vw, 112px);
+}
+.creativePage .widescreen {
+  margin-top: 36px;
+  padding: 13px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #102853 0 10px,
+    #fff 10px 21px,
+    #102853 21px 31px
+  );
+}
+.creativePage .widescreen .storyPhoto {
+  aspect-ratio: 3.1;
+  border-radius: 0;
+  border-block: 7px solid #102853;
+}
+.creativePage .screenFooter p {
+  flex: 1 1 55%;
+}
+.creativePage .planner {
+  background: white;
+  border: 1px solid #c5e7f2;
+  box-shadow: 0 30px 70px #15466519;
+  padding: clamp(18px, 2vw, 42px);
+  border-radius: 32px;
+}
+.planningSteps {
+  font-size: 14px;
+  gap: 9px;
+  color: #006895;
+}
+.creativePage .planner .storyPhoto {
+  margin: 24px 0;
+  aspect-ratio: 2.2;
+  border-radius: 12px;
+}
+.creativePage .vertical {
+  grid-template-columns: 42% 1fr;
+  background: radial-gradient(ellipse at 22% 50%, #96dbff, transparent 53%);
+}
+.phoneFrame {
+  width: min(74%, 340px);
+  margin: auto;
+  rotate: -5deg;
+  box-shadow:
+    12px 15px 0 #26aee3,
+    24px 30px 0 #a0e4ff;
+  border-radius: 42px;
+}
+.li .phoneFrame .storyPhoto {
+  aspect-ratio: 9/16;
+  border-radius: 42px;
+  border: 9px solid #0c153b;
+}
+.creativePage .onair {
+  grid-template-columns: 42% 1fr;
+}
+.record {
+  border: 1px solid #72cdec;
+  padding: 5%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 15px #ffffff99,
+    0 0 0 16px #abe1ef;
+}
+.record .storyPhoto:not(.storyFilm) {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.record .storyPhoto figcaption {
+  left: 50%;
+  translate: -50%;
+  bottom: 12%;
+  width: max-content;
+}
+.record:has(video) {
+  border-radius: 24px;
+}
+.sound {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 78px;
+  margin-bottom: 26px;
+}
+.sound i {
+  background: #159ccd;
+  border-radius: 15px;
+  flex: 1;
+}
+.li.creativePage .brandTitle h1 {
+  flex: 1 1 55%;
+  font-size: clamp(56px, 7vw, 140px);
+}
+.swatches {
+  display: flex;
+  height: 32px;
+  margin: 40px 0;
+}
+.swatches i {
+  background: #080735;
+  flex: 4;
+}
+.swatches i:nth-child(2) {
+  background: #115398;
+  flex: 3;
+}
+.swatches i:nth-child(3) {
+  background: #29ace1;
+  flex: 2;
+}
+.swatches i:last-child {
+  background: #a5e6ff;
+  flex: 1;
+}
+.creativePage .brandBoard .storyPhoto {
+  border-radius: 0 80px 0 0;
+  aspect-ratio: 1.6;
+}
+.creativePage .creativeBody .sceneExample {
+  border-left: 4px solid #29ace1;
+  padding: 6px 3vw;
+  margin: 0 0 40px;
+}
+.productionNotes {
+  margin: 0 auto 56px;
+}
+.productionNotes details {
+  border-block-start: 1px solid #abc6dc;
+  padding: 24px 0;
+}
+.productionNotes summary {
+  font-size: clamp(21px, 2.2vw, 40px);
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: -0.035em;
+}
+.showcase {
+  margin-bottom: 70px;
+  scroll-margin-top: 110px;
+}
+.showcase h2 {
+  margin: 16px 0 38px;
+}
+.exhibits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 28px;
+  align-items: start;
+}
+.exhibit {
+  text-align: left;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.exhibit span {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  border-radius: 18px;
+  background: #dfedf6;
+  margin-bottom: 14px;
+}
+.exhibit.Video span {
+  aspect-ratio: 16/9;
+}
+.exhibit.Reel {
+  width: min(100%, 390px);
+  justify-self: center;
+}
+.exhibit.Reel span {
+  aspect-ratio: 9/16;
+}
+.exhibit span :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s;
+}
+.exhibit b {
+  position: absolute;
+  left: 15px;
+  bottom: 15px;
+  color: white;
+  background: #090832d9;
+  padding: 7px 13px;
+  border-radius: 28px;
+  font-size: 14px;
+}
+.showcase dialog {
+  margin: auto;
+  width: min(94vw, 1040px);
+  max-height: 92dvh;
+  padding: 20px;
+  border-radius: 20px;
+  color: #0a0939;
+  overflow-wrap: anywhere;
+}
+.showcase dialog::backdrop {
+  background: #080735bf;
+  backdrop-filter: blur(12px);
+}
+.showcase dialog :is(video, img) {
+  width: 100%;
+  height: 56dvh;
+  object-fit: contain;
+  background: #edf7ff;
+  margin: 15px 0;
+}
+.viewBar {
+  gap: 8px;
+  font-size: 14px;
+}
+.viewBar button,
+.portfolioEditor button {
+  padding: 10px;
+  border-radius: 12px;
+  background: #ddf3ff;
+  color: #111849;
+}
+.portfolioEditor {
+  background: #eff9ff;
+  padding: 22px;
+  margin: 22px 0;
+  border-radius: 20px;
+}
+.portfolioEditor h3 {
+  font-size: 22px;
+  font-weight: bold;
+}
+.portfolioEditor article {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 18px;
+  background: white;
+  padding: 16px;
+  border-radius: 16px;
+  margin: 16px 0;
+}
+.portfolioEditor :is(img, video) {
+  width: 100%;
+  height: 155px;
+  object-fit: contain;
+  background: #eff9ff;
+}
+.portfolioEditor article :is(input, textarea, select) {
+  width: 100%;
+  display: block;
+  border: 1px solid #abc6dc;
+  padding: 7px;
+  margin: 6px 0;
+  border-radius: 6px;
+}
+.portfolioEditor button {
+  margin: 4px;
+}
+.portfolioEditor button:disabled {
+  opacity: 0.4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.flight-paused) .creativePage .premiere .storyPhoto {
+    transform: translateY(calc(var(--depth, 0) * 14px));
+    animation: unveil 0.85s ease-out;
+  }
+  html:not(.flight-paused) .creativePage .sound i {
+    animation: speaking 1.4s ease-in-out infinite alternate;
+  }
+  .exhibit:hover :is(img, video) {
+    transform: scale(1.06);
+  }
+  @keyframes speaking {
+    to {
+      scale: 1 0.32;
+    }
+  }
+  @keyframes unveil {
+    from {
+      clip-path: inset(8% 8% 8% 8% round 32px);
+    }
+    to {
+      clip-path: inset(0 round 0);
+    }
+  }
+}
+@media (max-width: 800px) {
+  .creativePage :is(.editorial, .calendar, .vertical, .onair, .brandBoard),
+  .portfolioEditor article {
+    grid-template-columns: 100%;
+    gap: 38px;
+  }
+  .creativePage .paper {
+    width: 90%;
+    margin: auto;
+  }
+  .creativePage .paper .storyPhoto {
+    aspect-ratio: 1.45;
+  }
+  .creativePage .widescreen .storyPhoto {
+    aspect-ratio: 1.55;
+  }
+  .creativePage .screenFooter,
+  .creativePage .brandTitle {
+    gap: 0;
+  }
+  .creativePage .premiere .backMedia {
+    margin-bottom: 30px;
+  }
+  .creativePage .phoneFrame {
+    width: 170px;
+    margin-bottom: 10px;
+  }
+  .creativePage .record {
+    width: 70%;
+    margin: 12px auto;
+  }
+  .creativePage .sound {
+    height: 42px;
+    margin-bottom: 14px;
+  }
+  .creativePage .vertical {
+    background: radial-gradient(ellipse at 50% 20%, #ade6ff, transparent 53%);
+  }
+  .portfolioEditor {
+    padding: 12px;
+  }
+  .portfolioEditor article {
+    padding: 10px;
+    gap: 10px;
+  }
+  .showcase dialog {
+    padding: 12px;
+  }
+  .viewBar button {
+    padding: 8px;
+  }
+}

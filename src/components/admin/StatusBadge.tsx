@@ -3,7 +3,7 @@ interface Props {
 }
 
 const map: Record<string, { label: string; className: string }> = {
-  unread: { label: 'Unread', className: 'bg-orange-500/20 text-orange-400 border-orange-500/30' },
+  unread: { label: 'Unread', className: 'bg-sky-500/20 text-sky-400 border-sky-500/30' },
   read: { label: 'Read', className: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' },
   active: { label: 'Active', className: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' },
   inactive: { label: 'Inactive', className: 'bg-slate-500/20 text-slate-400 border-slate-500/30' },
