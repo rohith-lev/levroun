@@ -39,8 +39,11 @@ async function json(path,body,method,anonymous=false){
 const lookup=async()=> (await json("/api/admin/contacts?search="+encodeURIComponent(email))).contacts;
 let status=1;
 try {
-  ensure(["MONGODB_URI","NEXTAUTH_SECRET","ADMIN_EMAIL","ADMIN_PASSWORD","NEXTAUTH_URL"].every(k=>env[k]?.trim()),"settings");
-  if(env.VERCEL_ENV==="production") ensure(new URL(env.NEXTAUTH_URL).origin==="https://www.levroun.com","canonical auth origin");
+  for(const k of ["MONGODB_URI","NEXTAUTH_SECRET","ADMIN_EMAIL","ADMIN_PASSWORD","NEXTAUTH_URL"]){
+    stage="checking "+k.toLowerCase().replaceAll("_"," ");
+    ensure(env[k]?.trim(),"settings");
+  }
+
   mark("Settings present");
   stage="starting compiled app";
   app=next({dev:false,hostname:"127.0.0.1",dir:process.cwd(),quiet:true});
@@ -53,6 +56,12 @@ try {
   const guard=await request("/admin/dashboard",null,null,true);
   ensure([302,307,308].includes(guard.status)&&guard.headers.get("location")?.includes("/admin/login"),"private page");
   mark("Private routes reject guest access");
+  if(env.VERCEL_ENV==="production") {
+    stage="canonical callback";
+    const providers=await json("/api/auth/providers");
+    ensure(new URL(providers.credentials.callbackUrl).origin==="https://www.levroun.com","callback");
+    mark("Canonical callback passed");
+  }
   stage="admin login";
   const {csrfToken}=await json("/api/auth/csrf");
   const sign=await request("/api/auth/callback/credentials",new URLSearchParams({csrfToken,email:env.ADMIN_EMAIL,password:env.ADMIN_PASSWORD,json:"true",callbackUrl:"/admin/dashboard"}));
