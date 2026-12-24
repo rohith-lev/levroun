@@ -1,3 +1,4 @@
+import { planners,plannerPath } from "@/lib/planners";
 import { areas, formats, origin } from "@/lib/discovery";
 import { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "founder",
     "reviews",
     "insights",
+    ...planners.map(p=>plannerPath(p.slug).slice(1)),
     "contact",
     "quote",
     "privacy",

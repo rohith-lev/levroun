@@ -110,7 +110,7 @@ try {
   stage="sitemap";
   const map=await (await request("/sitemap.xml")).text();
   const paths=[...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
-  ensure(paths.length>=29 && paths.every(u=>u.origin==="https://www.levroun.com" && !/^\/(admin|api|products)/.test(u.pathname)), "urls");
+  ensure(paths.length>=35 && paths.every(u=>u.origin==="https://www.levroun.com" && !/^\/(admin|api|products)/.test(u.pathname)), "urls");
   ensure(new Set(paths.map(u=>u.pathname)).size===paths.length,"duplicates");
   mark("Sitemap passed with "+paths.length+" unique pages");
   mark("Release checks passed");

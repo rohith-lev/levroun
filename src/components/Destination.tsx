@@ -1,3 +1,4 @@
+import { PlannerList } from "./PlannerList";
 import Link from "next/link";
 import { Cases } from "@/components/Regional";
 import AboutPromo from "./AboutPromo";
@@ -343,7 +344,8 @@ export default function Destination({
             <h1>
               {copy["Title 1"]} <em>{copy["Accent 1"]}</em>
             </h1>
-            <Answers items={rows(d.questions)} />
+            <PlannerList />
+              <Answers items={rows(d.questions)} />
             <FieldNote copy={copy} slot="Notes" title={copy["Example heading"]}>
               <p>{copy["Paragraph 1"]} </p>
               <p>{copy["Paragraph 2"]} </p>

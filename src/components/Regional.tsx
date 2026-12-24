@@ -1,3 +1,4 @@
+import { PlannerList } from "./PlannerList";
 ﻿import { creative } from "@/lib/creative";
 import { areas } from "@/lib/discovery";
 import { pageCopy } from "@/lib/pages";
@@ -19,6 +20,7 @@ export async function Regional({
 }) {
   const d = await site();
   return (
+    <>
     <div className="regional">
       <small>Project planning · Tamil Nadu</small>
       <h2>
@@ -64,6 +66,7 @@ export async function Regional({
         Call Levroun · {d.phone}
       </a>
     </div>
+    <PlannerList city={city} service={service}/></>
   );
 }
 export async function Cases({ city }: { city?: string }) {
