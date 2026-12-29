@@ -1,3 +1,4 @@
+import {feedConfigured,syncNow,syncStatus} from "@/lib/businessReviews";
 import { updatedProduction } from "@/lib/content";
 import { validEdits } from "@/lib/pages";
 import { getServerSession } from "next-auth";
@@ -19,6 +20,8 @@ export async function GET() {
       ]),
     ),
     configured: Boolean(process.env.GOOGLE_PLACES_KEY),
+    feed: feedConfigured(),
+    sync: await syncStatus().catch(()=>"Review sync unavailable"),
     draft: Boolean(doc?.draft),
   });
 }
@@ -29,6 +32,11 @@ export async function POST(req: Request) {
     return new Response(null, { status: 415 });
   const { content, mode } = await req.json();
   const bad = (error: string) => Response.json({ error }, { status: 400 });
+  if(mode==="syncReviews"){
+    if(!feedConfigured())return bad("Authorise Google Business Profile and configure the private review feed first.");
+    try{const snapshot=await syncNow();return Response.json({message:snapshot.reviews.length+" Google reviews synced "+snapshot.checkedAt.toISOString()})}
+    catch{return bad("Refresh unavailable. Check Google access and the Make scenario, or retry after a minute.")}
+  }
   const data = Object.fromEntries(
     Object.keys(defaults).map((k) => [k, content?.[k]]),
   );

@@ -3,6 +3,7 @@ import PageFields from "./PageFields";
 import { useEffect, useState } from "react";
 import { defaults } from "@/lib/content";
 export default function Editor() {
+  const [feed,setFeed]=useState(false);
   const [uploading, busy] = useState(false);
   const [data, set] = useState(defaults),
     [status, msg] = useState("Loading…"),
@@ -13,11 +14,11 @@ export default function Editor() {
       .then((d) => {
         if (!d.content) throw Error();
         set(d.content);
+        setFeed(d.feed);
         enable(true);
         msg(
           (d.draft ? "Draft" : "Published") +
-            " • Places key " +
-            (d.configured ? "configured" : "missing"),
+            " • " + d.sync,
         );
       })
       .catch(() => msg("Connect MongoDB and sign in to edit."));
@@ -100,7 +101,7 @@ export default function Editor() {
                       : key === "team"
                         ? "Name | Role | Portrait URL | Biography | Focus areas separated by commas"
                         : key === "placeId"
-                          ? "Google Business listing • Google Places API (New)"
+                          ? "Optional Google Places fallback ID. Business Profile uses a separate authorised feed."
                           : [
                                 "questions",
                                 "examples",
@@ -125,10 +126,10 @@ export default function Editor() {
                 {key === "placeId" && (
                   <button
                     disabled={!ready || uploading}
-                    onClick={() => save("test")}
+                    onClick={() => save(feed?"syncReviews":"test")}
                     className="underline"
                   >
-                    Test Google reviews
+                    {feed?"Refresh Google reviews":"Test Google Places fallback"}
                   </button>
                 )}
               </label>

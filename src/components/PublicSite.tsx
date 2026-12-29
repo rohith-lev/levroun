@@ -1,3 +1,4 @@
+import {businessReviews} from "@/lib/businessReviews";
 import GoogleFeedback from "./GoogleFeedback";
 import SiteImage from "@/components/SiteImage";
 import Link from "next/link";
@@ -17,7 +18,8 @@ import { Portfolio, Brief, Industries } from "./Experience";
 import Testimonial from "@/lib/models/Testimonial";
 import connectDB from "@/lib/mongodb";
 async function Reviews({ place }: { place: string }) {
-  const p = await google(place);
+  const snapshot=await businessReviews();
+  const p = snapshot?null:await google(place);
   const quotes = process.env.MONGODB_URI
     ? await connectDB()
         .then((conn) => conn ?
@@ -40,7 +42,7 @@ async function Reviews({ place }: { place: string }) {
           </blockquote>
         ))}
       </div>}
-      {p?.reviews?.length ? (
+      {snapshot ? <GoogleFeedback snapshot={snapshot} /> : p?.reviews?.length ? (
         <div className="maps">
           <a href={p.googleMapsUri}>
             Google Maps · {p.displayName.text} · {p.rating}/5 (
