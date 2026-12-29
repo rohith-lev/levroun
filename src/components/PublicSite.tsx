@@ -1,3 +1,4 @@
+import GoogleFeedback from "./GoogleFeedback";
 import SiteImage from "@/components/SiteImage";
 import Link from "next/link";
 import {AskPip} from "./OverlaySpace";
@@ -29,7 +30,7 @@ async function Reviews({ place }: { place: string }) {
     : [];
   return (
     <>
-      <div className="quotes">
+      {quotes.length>0&&<div className="quotes">
         {quotes.map((q) => (
           <blockquote key={String(q._id)}>
             {q.story}
@@ -38,7 +39,7 @@ async function Reviews({ place }: { place: string }) {
             </cite>
           </blockquote>
         ))}
-      </div>
+      </div>}
       {p?.reviews?.length ? (
         <div className="maps">
           <a href={p.googleMapsUri}>
@@ -72,11 +73,7 @@ async function Reviews({ place }: { place: string }) {
           ))}
         </div>
       ) : (
-        <p>
-          {!quotes.length &&
-            "No reviews are published yet. Ask us for a reference relevant to your project. "}
-          <a href="/contact">Request a project reference ↗</a>
-        </p>
+        <GoogleFeedback />
       )}
     </>
   );

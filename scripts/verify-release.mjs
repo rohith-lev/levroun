@@ -82,7 +82,8 @@ try {
   ensure((await answer("I need a website")).contact?.phone===cms.content.phone,"website");
   ensure((await answer("Media services")).contact?.email===cms.content.email,"media");
   ensure((await answer("Who is the founder?")).text?.toLowerCase().includes(cms.content.founder.split(" ")[0].toLowerCase()),"founder");
-  mark("Pip answered service and founder questions");
+  ensure((await answer("Can I see a Retail POS demo?")).text?.includes("Retail POS Suite"),"retail");
+  mark("Pip answered service, retail and founder questions");
   stage="test enquiry write and readback";
   const common={email,name:prefix,phone:""};
   const web={...common,message:"Disposable website release check",id:ids.website};
@@ -110,7 +111,7 @@ try {
   stage="sitemap";
   const map=await (await request("/sitemap.xml")).text();
   const paths=[...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
-  ensure(paths.length>=35 && paths.every(u=>u.origin==="https://www.levroun.com" && !/^\/(admin|api|products)/.test(u.pathname)), "urls");
+  ensure(paths.length>=36 && paths.every(u=>u.origin==="https://www.levroun.com" && !/^\/(admin|api|products)/.test(u.pathname)), "urls");
   ensure(new Set(paths.map(u=>u.pathname)).size===paths.length,"duplicates");
   mark("Sitemap passed with "+paths.length+" unique pages");
   mark("Release checks passed");

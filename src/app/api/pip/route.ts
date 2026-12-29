@@ -39,8 +39,9 @@ export async function POST(req: Request) {
       /\b(pricing|prices?|costs?|budget|estimate|quote|proposal|hire|deadline|timeline|how much|how long)\b/i.test(
         message,
       );
+    const pos = /\b(pos|point of sale|retail billing|barcode billing)\b/i.test(message);
     const service =
-      web ||
+      pos || web ||
       /\b(web design|new site|hire|start a project|services?|films?|videos?|media production|media services|social media|podcasts?|podcasting|rebranding|rebrand|content creation|post shooting|shoot|reels?|editing|apps?|applications?|software|automation|erp|ai|crm|inventory|android|ios|tutorial|online shop|customer portal|redesign)\b/i.test(
         message,
       );
@@ -55,7 +56,7 @@ export async function POST(req: Request) {
         message,
       );
     const city = /\b(coimbatore|salem|erode)\b/i.exec(message)?.[1]?.toLowerCase();
-    const quick = city && /\b(where|based|office|located|location|branch|serve|available|visit|area|service|work)\b/i.test(message) && !enquiry && !direct && !websiteChoice
+    const quick = pos ? "Our Retail POS Suite covers barcode billing, stock by size and colour, cash shifts and GST reports. You can explore the seven screens under Work. How many counters would you like to run?" : city && /\b(where|based|office|located|location|branch|serve|available|visit|area|service|work)\b/i.test(message) && !enquiry && !direct && !websiteChoice
       ? "We’re based in Erode and serve clients in Coimbatore and Salem. We can review software projects remotely and plan a location shoot around your brief. Which service do you need?"
       : /^media services[.!]?$/i.test(message)
       ? "We offer content creation, media production, social media handling, reels and post shooting, podcast hosting and rebranding. Which interests you?"

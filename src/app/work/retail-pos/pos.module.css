@@ -1,0 +1,31 @@
+.page{color:#0b073e;background:linear-gradient(#fff,#dcf6ff 20%,#fff 65%);padding:5vw 0 9vw;overflow-wrap:anywhere}
+.page header,.tour,.copy{width:min(86%,1100px);margin:auto}
+.page header{text-align:center}
+.page h1{font-weight:650;font-size:clamp(2.7rem,7vw,6.2rem);line-height:1.04;letter-spacing:-.06em;margin:30px 0 16px}
+.page em{font-family:var(--font-editorial),serif;color:#0075a3;font-weight:450}
+.page p{font-size:clamp(1.02rem,1.5vw,1.24rem);line-height:1.65;color:#334467}
+.page header p,.tour p{max-width:64ch;margin:auto}
+.tour{text-align:center}
+.options,.controls,.links,.viewer>div:first-child{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:28px auto}
+.tour button{cursor:pointer}
+.options button,.controls button,.viewer button{border-radius:32px;background:white;border:1px solid #b8d7ea;padding:10px 16px;min-height:44px}
+.options [aria-pressed=true]{background:#100945;color:white;border-color:#100945}
+.zoom{position:relative;width:100%;border-radius:18px;overflow:hidden;border:6px solid white;box-shadow:0 18px 58px #154e8729;cursor:zoom-in!important}
+.zoom svg{position:absolute;right:2%;bottom:4%;background:#100945;color:white;padding:10px;border-radius:50%;width:44px;height:44px}
+.zoom img{display:block;width:100%;height:auto}
+.controls{font-weight:600;margin:22px auto 12px}
+.controls span{min-width:13em}
+.viewer{margin:auto;max-width:96vw;max-height:96dvh;width:96vw;color:#100945;border:none;background:#f1faff;border-radius:20px}
+.viewer::backdrop{background:#09043699}
+.viewer>div:first-child{margin:8px}
+.viewer .controls{margin:0}
+.canvas{max-height:76dvh;overflow:auto}
+.canvas img{width:100%;min-width:1150px;max-width:none}
+.copy h2{font-size:clamp(2rem,4vw,3.6rem);line-height:1.1;letter-spacing:-.045em;margin:1.7em 0 .6em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:32px}
+.grid h3,.page summary{font-size:1.3rem;line-height:1.35;font-weight:650;padding:16px 0}
+.page details,.grid>div{border-top:1px solid #b8d7ea}
+.page details p{padding-bottom:18px}
+.page summary{cursor:pointer}
+.links{justify-content:start;gap:24px}
+@media(max-width:600px){.options{gap:6px}.options button{font-size:14px;padding:6px 10px}.controls button,.viewer button{padding:9px}.controls span{min-width:0;font-size:14px}.viewer .controls{gap:5px}.viewer>div:first-child{flex-wrap:nowrap}.viewer span{max-width:96px}.page{padding:44px 0 90px}}

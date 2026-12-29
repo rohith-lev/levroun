@@ -32,6 +32,7 @@ export function whatsappLink(messages: string[], path = "") {
   for (const msg of [...messages]
     .reverse()
     .concat(path.split("/").pop()?.replaceAll("-", " ") || "")) {
+    if (/\b(pos|point of sale|retail billing|barcode billing)\b/i.test(msg)) {topic = "a Retail POS demo";break;}
     const hits = topics.filter(([pattern]) => pattern.test(msg));
     if (!hits.length) continue;
     topic = hits[0][1];

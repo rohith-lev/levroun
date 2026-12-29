@@ -20,7 +20,8 @@ export default function Journey() {
     const main = document.querySelector("main")!,
       plane = jet.current!,
       progress = plane.parentElement!;
-    const dots = Array.from(wake.current!.querySelectorAll("circle"));
+    const trail = wake.current!;
+    const dots = Array.from(trail.querySelectorAll("circle"));
     const root = document.documentElement,
       hero = main.querySelector<HTMLElement>(".hero"),
       atlas = hero?.querySelector<HTMLElement>(".atlas");
@@ -412,6 +413,7 @@ export default function Journey() {
 
     function tick(now: number) {
       frame = 0;
+      if (!plane.isConnected || !trail.isConnected) return;
       if (stale) measure();
       const dt = lastFrame ? Math.max(1, Math.min(now - lastFrame, 32)) : 16;
       const target = Math.max(0, Math.min(limit, window.scrollY));
@@ -554,7 +556,7 @@ export default function Journey() {
           !onIndustry &&
           (!hero || (y > heights[1] && y < limit - landing)));
       plane.style.opacity = hideFlight ? "0" : "1";
-      wake.current!.style.visibility =
+      trail.style.visibility =
         hideFlight || onIndustry ? "hidden" : "visible";
       plane.style.setProperty("--bank", bank + "deg");
       if (grounded > 0.8) history = [];

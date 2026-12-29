@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "services",
     "media-production",
     "work",
+    "work/retail-pos",
 
     "about",
     "founder",

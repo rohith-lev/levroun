@@ -160,3 +160,5 @@ body:has(.studioNav nav.shown) :is(.pip,.motion){visibility:hidden}
  .studioNav .cta,.li .hero .story .actions a{min-height:44px}
  .li .hero .story .actions a:not(.cta){display:inline-flex;align-items:center;border-bottom:0;text-decoration:underline;text-decoration-color:#62b3d5;text-underline-offset:6px}
 }
+
+.workflow a.retailSpotlight{display:block;padding:clamp(20px,4vw,48px);border-radius:25px;background:linear-gradient(120deg,#eafaff,#b7eaff);margin:30px 0;color:#07557c;text-decoration:none;line-height:1.5;font-weight:550}.retailSpotlight span{font-size:clamp(26px,3vw,48px);font-weight:660;color:#0a073d;letter-spacing:-.05em;display:block}.retailSpotlight:hover span{text-decoration:underline}

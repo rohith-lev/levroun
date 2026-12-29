@@ -316,6 +316,7 @@ export default function Destination({
               {copy["Title 1"]} <em>{copy["Accent 1"]}</em>
             </h1>
             <p>{copy["Paragraph 1"]} </p>
+            <Link className="retailSpotlight" href="/work/retail-pos"><span>Retail POS Suite</span>Explore seven billing and inventory screens ↗</Link>
             <Cases />
             <ProjectPath stages={stepRows(copy)} />
             <FieldNote
