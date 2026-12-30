@@ -3,7 +3,7 @@
 .li .story .actions a {display:inline-flex;align-items:center;min-height:44px}
 #leaders .profileIndex {display:flex;align-items:center;gap:14px;font:600 13px/1.4 var(--font-inter),sans-serif;letter-spacing:.06em;color:#005d86}
 #leaders .profileIndex span+span {font-variant-numeric:tabular-nums;background:#fff;padding:7px 12px;border-radius:100px}
-#leaders .leaderStage {padding-block:clamp(28px,7svh,76px) clamp(52px,9svh,102px)}
+#leaders .leaderStage {padding-block:clamp(52px,7svh,76px) clamp(52px,9svh,102px)}
 #leaders .leaderScene {display:grid;grid-template-columns:minmax(0,1fr);position:relative}
 #leaders .leaderScene article:not([hidden]) {grid-area:1/1;align-self:center;min-width:0;animation:none;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1),visibility .35s;transform:none}
 #leaders .leaderScene article[aria-hidden=true]:not([hidden]) {opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px) scale(.98)}
@@ -25,7 +25,7 @@
  .li .hero .story .actions {gap:6px 15px;font-size:14px}
  .li .hero .story .actions .cta {padding:12px 16px;text-align:center;justify-content:center}
  .li .hero .selectors button {min-width:44px;min-height:44px}
- #leaders .leaderStage {padding:24px var(--pad) 48px}
+ #leaders .leaderStage {padding:52px var(--pad) 48px}
  #leaders .profileIndex {justify-content:space-between}
  #leaders .leaderScene figure {width:min(46vw,23svh);margin:4px auto 16px}
  #leaders .leaderScene figure img {aspect-ratio:1/1;object-position:center 16%;border-radius:50%}
@@ -41,8 +41,8 @@
  .li.page-founder .partnerList a small {font-size:12px;letter-spacing:0}
 }
 @media (max-height:720px) and (max-width:760px){
- #leaders .leaderStage {padding-block:12px 20px}
- #leaders .leaderScene figure {width:min(39vw,19svh)}
+ #leaders .leaderStage {padding-block:48px 14px}
+ #leaders .leaderScene figure {width:min(38vw,18svh)}
  #leaders .leaderScene article p {font-size:15px}
  .li .hero .selectors {right:10px}
 }
