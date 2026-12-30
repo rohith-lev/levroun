@@ -68,7 +68,7 @@ export async function POST(req: Request) {
     const quick = /^it services[.!]?$/i.test(message)
       ? "We can set up your billing counter, build an e-commerce store or create a business website. Are you trying to speed up sales, take orders online or get more enquiries?"
       : pos
-        ? "We offer billing software and counter hardware, including barcode scanners and receipt printers. Explore seven real screens under Work, from checkout to GST reports. How many counters would you like to run?"
+        ? "We offer billing software and counter hardware, including barcode scanners and receipt printers. Open the Retail POS Suite walkthrough under Work to see seven screens, from checkout to GST reports. How many counters would you like to run?"
         : /\b(e-?commerce|online store|online shop)\b/i.test(message)
           ? "We build online stores with product variants, checkout and order tracking. Do you also sell at a physical counter?"
           : /\b(ads|paid ads?|digital marketing)\b/i.test(message)
