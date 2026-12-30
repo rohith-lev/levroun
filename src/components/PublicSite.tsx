@@ -1,3 +1,5 @@
+import {ServiceFinder} from "./ServicePath";
+import {creative} from "@/lib/creative";
 import {businessReviews} from "@/lib/businessReviews";
 import GoogleFeedback from "./GoogleFeedback";
 import SiteImage from "@/components/SiteImage";
@@ -118,10 +120,11 @@ export default async function PublicSite({
       </>
     );
   const list = (s: string) =>
-    rows(s).map(([h, p]) => (
+    rows(s).map(([h, p], index) => (
       <details key={h}>
         <summary>{h}</summary>
         <p>{p}</p>
+        {s===d.production && creative[index] && <a href={"/media-production/"+creative[index].slug}>Explore {h.toLowerCase()} ↗</a>}
       </details>
     ));
   return (
@@ -146,6 +149,7 @@ export default async function PublicSite({
           tech={rows(d.technology)}
           media={rows(d.production)}
         />
+        <ServiceFinder />
         <details className="directory">
           <summary>All services and guides</summary>
           <div className="columns">
@@ -156,7 +160,7 @@ export default async function PublicSite({
                 <details key={h}>
                   <summary>{h}</summary>
                   <p>{p}</p>
-                  {guides.some((g) => g.slug === slug) && (
+                  {(guides.some((g) => g.slug === slug)||["billing-systems","ecommerce"].includes(slug)) && (
                     <a href={"/services/" + slug}>{copy["Link 4"]}</a>
                   )}
                 </details>
@@ -167,6 +171,7 @@ export default async function PublicSite({
               <h3>{copy["Subheading 2"]}</h3>
               <p>{copy["Paragraph 2"]} </p>
               {list(d.production)}
+              <Link prefetch={false} href="/media-production/digital-marketing">Digital marketing & paid ads ↗</Link>
 
               <Link prefetch={false} href="/media-production">{copy["Link 6"]}</Link>
             </article>

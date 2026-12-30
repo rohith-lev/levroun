@@ -2,10 +2,9 @@
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
-  const title = "IT services and film production in Erode";
+  const title = "IT services in Erode | Billing, e-commerce & websites";
   const url = "/services";
-  const description =
-    "Compare web development, mobile apps, ERP, automation and video services from Levroun India in Erode. Explore project briefs and request an estimate.";
+  const description = "Explore POS billing software, hardware setup, e-commerce stores, business websites and custom software in Erode, Coimbatore and Salem.";
   return {
     title: title,
     description,

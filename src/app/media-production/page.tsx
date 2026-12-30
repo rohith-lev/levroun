@@ -2,10 +2,9 @@ import PublicSite from "@/components/PublicSite";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
-  const title = "Media production & creative services in Erode";
+  const title = "Social media production & digital marketing in Erode";
   const url = "/media-production";
-  const description =
-    "Explore content creation, media production, social media handling, reels and post shooting, podcast hosting and rebranding with Levroun India in Erode.";
+  const description = "Plan product photography, videography, reels, content creation, paid ads and social media management. Explore logo design, posters and rebranding.";
   return {
     title: title,
     description,

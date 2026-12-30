@@ -32,7 +32,38 @@ export function whatsappLink(messages: string[], path = "") {
   for (const msg of [...messages]
     .reverse()
     .concat(path.split("/").pop()?.replaceAll("-", " ") || "")) {
-    if (/\b(pos|point of sale|retail billing|barcode billing)\b/i.test(msg)) {topic = "a Retail POS demo";break;}
+    if (
+      /\b(billing systems?|billing hardware|barcode scanner|receipt printer)\b/i.test(
+        msg,
+      )
+    ) {
+      topic = "billing software and compatible counter hardware";
+      break;
+    }
+    if (
+      /\b(pos|point of sale|billing|barcode scanner|receipt printer)\b/i.test(
+        msg,
+      )
+    ) {
+      topic = "a Retail POS demo";
+      break;
+    }
+    if (/\bsocial media production\b/i.test(msg)) {
+      topic = "social media production";
+      break;
+    }
+    if (/\b(digital marketing|paid ads?|ads|ad campaign)\b/i.test(msg)) {
+      topic = "digital marketing and paid ads";
+      break;
+    }
+    if (/\b(product shoots?|photography|videography)\b/i.test(msg)) {
+      topic = "a product photo or video shoot";
+      break;
+    }
+    if (/\b(logos?|posters?|branding)\b/i.test(msg)) {
+      topic = "logo design, posters and rebranding";
+      break;
+    }
     const hits = topics.filter(([pattern]) => pattern.test(msg));
     if (!hits.length) continue;
     topic = hits[0][1];

@@ -4,6 +4,8 @@ import { Photo } from "./Photo";
 import { creative } from "@/lib/creative";
 import type { Copy } from "@/lib/pages";
 const slots: Record<string, string> = {
+  "billing-systems": "Counter",
+  ecommerce: "Shop",
   "web-development": "Laptop",
   "erp-solutions": "ERP",
   "app-development": "Apps",
@@ -34,7 +36,7 @@ export default function ServiceFlight({
   return (
     <div className="serviceTrack">
       <div className="serviceStage">
-        <div className="serviceShow" ref={ref}>
+        <div data-service={slug} className="serviceShow" ref={ref}>
           <div className="industryLane" aria-hidden />
           <div className="serviceBar">
             <small>{copy["Label 2"]}</small>
@@ -46,7 +48,7 @@ export default function ServiceFlight({
             <div>
               <small>
                 {String(i + 1).padStart(2, "0")} / {services.length}　·　
-                {i < tech.length ? "IT services" : "Media services"}
+                {i < tech.length ? "IT services" : "Social media production"}
               </small>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -54,7 +56,10 @@ export default function ServiceFlight({
                 className="cta"
                 href={"/" + category + (slots[slug] ? "/" + slug : "")}
               >
-                Explore service ↗
+                {slug === "billing-systems"
+                  ? "Explore billing & hardware"
+                  : "Explore service"}{" "}
+                ↗
               </a>
             </div>
           </article>

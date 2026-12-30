@@ -105,10 +105,15 @@ export default function PipBrief({
                   {[
                     "Not sure yet",
                     "Website",
+              "Billing systems & hardware",
+              "E-commerce store",
+              "Digital marketing & paid ads",
+              "Social media production",
                     "Business software",
                     "Mobile app",
                     "AI and automation",
-                    "Media production",
+                    "Product photography & video",
+                    "Logos, posters & rebranding",
                     "Software and film",
                   ].map((v) => (
                     <option key={v}>{v}</option>

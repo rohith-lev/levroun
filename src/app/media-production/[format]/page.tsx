@@ -45,7 +45,7 @@ export default async function Page(p: Props) {
           service
         />
         <small>
-          <Link prefetch={false} href="/media-production">Media production</Link>　 /　 Creative guide
+          <Link prefetch={false} href="/media-production">Social media production</Link>　 /　 Creative guide
         </small>
         <h1>{f.title}</h1>
         <GuideVisual copy={f.copy} />

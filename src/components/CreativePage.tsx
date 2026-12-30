@@ -1,3 +1,4 @@
+import {NextStep} from "./ServicePath";
 import Link from "next/link";
 import {Regional} from "@/components/Regional";
 import { Photo } from "./Photo";
@@ -139,7 +140,7 @@ export default function CreativePage({
           service
         />
         <Link prefetch={false} className="backMedia" href="/media-production">
-          ← Media services
+          ← Social media production
         </Link>
         {heroes[slug]}
       </section>
@@ -156,6 +157,7 @@ export default function CreativePage({
             </details>
           ))}
         </div>
+        <NextStep slug={slug}/>
         <FilmLinks />
         <Regional service={slug}/><Routes />
       </section>

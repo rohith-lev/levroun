@@ -331,7 +331,7 @@ export default function Pip() {
                   ? ["New website", "Redesign my website"]
                   : contact
                     ? []
-                    : ["IT services", "Media services", "Global work"]
+                    : ["IT services", "Social media production", "Global work"]
                 ).map((s) => (
                   <button key={s} disabled={busy} onClick={() => ask(s)}>
                     {s}

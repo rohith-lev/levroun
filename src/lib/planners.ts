@@ -24,7 +24,7 @@ export const planners = [
     faq:"Is posting included in a reels shoot?",reply:"Shooting and editing can be booked separately from publishing. For ongoing posting, specify who approves captions, schedules posts and replies to customers."
   },
   {
-    slug:"industrial-video-brief", city:"Coimbatore",scope:"video-production",category:"Media production",
+    slug:"industrial-video-brief", city:"Coimbatore",scope:"video-production",category:"Social media production",
     title:"Industrial video production in Coimbatore",
     question:"What should an industrial film prove?",
     answer:"Choose one technical claim your buyer needs to verify. Film the input, the operation and the finished result in sequence. Include the test conditions whenever you show a measurement.",
@@ -60,7 +60,7 @@ export const planners = [
     faq:"What affects monthly social media management cost?",reply:"The quote depends on platforms, shoot days, editing volume, languages, approval rounds and reply coverage. Ask for advertising spend and production costs as separate items."
   },
   {
-    slug:"brand-film-checklist",city:"Salem",scope:"video-production",category:"Media production",
+    slug:"brand-film-checklist",city:"Salem",scope:"video-production",category:"Social media production",
     title:"Brand film production for Salem businesses",
     question:"Whose story should a brand film follow?",
     answer:"Choose one person and one decision that matters to a customer. Build the film around that moment, then use a short interview to explain why the decision matters.",

@@ -1,3 +1,4 @@
+import {ServiceFinder} from "./ServicePath";
 import { PlannerList } from "./PlannerList";
 ﻿import { creative } from "@/lib/creative";
 import { areas } from "@/lib/discovery";
@@ -33,6 +34,7 @@ export async function Regional({
         scopes. For an on-site shoot, confirm the location, dates and travel
         requirements with us.
       </p>
+      {city && <ServiceFinder/>}
       <div className="briefGrid">
         {areas
           .filter((a) => !city || city === a.slug)
@@ -41,7 +43,7 @@ export async function Regional({
             return list.map(({ name, slug }, i) =>
               service && service !== slug ? null : (
                 <article key={a.slug + slug}>
-                  <small>{i < 4 ? "IT services" : "Media production"}</small>
+                  <small>{i < 4 ? "IT services" : "Social media production"}</small>
                   <h3>
                     <a
                       href={

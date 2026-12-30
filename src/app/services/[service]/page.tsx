@@ -1,3 +1,4 @@
+import {NextStep} from "@/components/ServicePath";
 import Link from "next/link";
 import {Regional} from "@/components/Regional";
 import { pageCopy } from "@/lib/pages";
@@ -89,7 +90,7 @@ export default async function Page(p: Props) {
             <p>{a}</p>
           </div>
         ))}
-        <a className="cta" href="/quote">
+        <a className="cta" href={"/quote?scope="+g.slug}>
           {g.copy.callToAction}
         </a>
         <nav className="filmLinks" aria-label="Related services">
@@ -101,6 +102,7 @@ export default async function Page(p: Props) {
               </a>
             ))}
         </nav>
+        <NextStep slug={g.slug}/>
         <Regional service={g.slug}/><Routes />
       </section>
     </div>

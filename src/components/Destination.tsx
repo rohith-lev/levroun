@@ -82,7 +82,7 @@ export default function Destination({
     services: "Software development and IT services",
     work: "Project process",
     insights: "Project planning library",
-    "media-production": "Media production and creative services",
+    "media-production": "Social media production and digital marketing",
     contact: "Contact Levroun India",
     quote: "Project estimate",
     reviews: "Client reviews",
@@ -224,6 +224,7 @@ export default function Destination({
               {copy["Title 1"]} <em>{copy["Accent 1"]}</em>
             </h1>
             <p>{copy["Paragraph 1"]} </p>
+            <aside className="campaignBridge"><strong>See a sale from scan to receipt</strong><p>Step through seven screens covering checkout, stock, returns and end-of-day reports.</p><Link prefetch={false} href="/work/retail-pos">Open the billing walkthrough ↗</Link></aside>
             <Photo copy={copy} slot="Code" />
             {tech.map(([title, desc, slug], i) => {
               const Icon = [CodeXml, Boxes, Smartphone, Workflow][i] || CodeXml;
@@ -232,7 +233,7 @@ export default function Destination({
                   className="capRow"
                   key={title}
                   href={
-                    guides.some((g) => g.slug === slug)
+                    guides.some((g) => g.slug === slug) || ["billing-systems","ecommerce"].includes(slug)
                       ? "/services/" + slug
                       : "/quote"
                   }
@@ -253,7 +254,7 @@ export default function Destination({
             <small>{copy["Label 2"]}</small>
             <h2>{copy["Heading 1"]}</h2>
             <p>{copy["Paragraph 4"]} </p>
-            <Link prefetch={false} className="cta" href="/media-production">
+            <Link prefetch={false} className="cta" href="/media-production/reels-and-post-shooting">
               {copy["Link 1"]}{" "}
             </Link>
             <Routes />
@@ -268,6 +269,7 @@ export default function Destination({
               {copy["Title 1"]} <em>{copy["Accent 1"]}</em>
             </h1>
             <p>{copy["Paragraph 1"]} </p>
+            <aside className="campaignBridge"><strong>Posting regularly but still waiting for enquiries?</strong><p>Follow the customer from the ad to your store or contact form. We plan audiences, creative, spend and tracking together.</p><Link prefetch={false} href="/media-production/digital-marketing">Explore digital marketing & paid ads ↗</Link></aside>
             <div className="filmFrames">
               {creative.map((f, i) => {
                 return (

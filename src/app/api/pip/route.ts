@@ -39,9 +39,16 @@ export async function POST(req: Request) {
       /\b(pricing|prices?|costs?|budget|estimate|quote|proposal|hire|deadline|timeline|how much|how long)\b/i.test(
         message,
       );
-    const pos = /\b(pos|point of sale|retail billing|barcode billing)\b/i.test(message);
+    const pos =
+      /\b(pos|point of sale|billing|barcode scanner|receipt printer)\b/i.test(
+        message,
+      );
     const service =
-      pos || web ||
+      pos ||
+      web ||
+      /\b(e-?commerce|ads|digital marketing|logos?|posters?|photography|videography)\b/i.test(
+        message,
+      ) ||
       /\b(web design|new site|hire|start a project|services?|films?|videos?|media production|media services|social media|podcasts?|podcasting|rebranding|rebrand|content creation|post shooting|shoot|reels?|editing|apps?|applications?|software|automation|erp|ai|crm|inventory|android|ios|tutorial|online shop|customer portal|redesign)\b/i.test(
         message,
       );
@@ -55,24 +62,46 @@ export async function POST(req: Request) {
       !/\b(existing|redesign|already|new|update|revamp|rebuild|migrate)\b/i.test(
         message,
       );
-    const city = /\b(coimbatore|salem|erode)\b/i.exec(message)?.[1]?.toLowerCase();
-    const quick = pos ? "Our Retail POS Suite covers barcode billing, stock by size and colour, cash shifts and GST reports. You can explore the seven screens under Work. How many counters would you like to run?" : city && /\b(where|based|office|located|location|branch|serve|available|visit|area|service|work)\b/i.test(message) && !enquiry && !direct && !websiteChoice
-      ? "We’re based in Erode and serve clients in Coimbatore and Salem. We can review software projects remotely and plan a location shoot around your brief. Which service do you need?"
-      : /^media services[.!]?$/i.test(message)
-      ? "We offer content creation, media production, social media handling, reels and post shooting, podcast hosting and rebranding. Which interests you?"
-      : /whatsapp/i.test(message) && !enquiry
-        ? "Tap WhatsApp below to open a draft with our team. You can edit it before sending."
-        : websiteChoice
-          ? "We can help with that. Are you starting a new website or updating one you already have?"
-          : /^(?:i (?:want|need|needs) (?:a )?)?new website[.!]?$/i.test(
-                message,
-              )
-            ? "What should visitors be able to do first — send an enquiry, book a visit or buy online?"
-            : /^redesign my website[.!]?$/i.test(message)
-              ? "What would you most like to improve on your current site — the design, speed or the number of enquiries?"
-              : direct && !enquiry && !service
-                ? "You can call or email our team in Erode directly. If you prefer, leave a project brief here."
-                : null;
+    const city = /\b(coimbatore|salem|erode)\b/i
+      .exec(message)?.[1]
+      ?.toLowerCase();
+    const quick = /^it services[.!]?$/i.test(message)
+      ? "We can set up your billing counter, build an e-commerce store or create a business website. Are you trying to speed up sales, take orders online or get more enquiries?"
+      : pos
+        ? "We offer billing software and counter hardware, including barcode scanners and receipt printers. Explore seven real screens under Work, from checkout to GST reports. How many counters would you like to run?"
+        : /\b(e-?commerce|online store|online shop)\b/i.test(message)
+          ? "We build online stores with product variants, checkout and order tracking. Do you also sell at a physical counter?"
+          : /\b(ads|paid ads?|digital marketing)\b/i.test(message)
+            ? "We plan and run paid social campaigns, from creative to tracking. Are you looking for online sales, WhatsApp conversations or quote requests?"
+            : /\b(logos?|posters?|branding)\b/i.test(message)
+              ? "We design logos, posters and matching templates for print and social pages. Are you updating an existing identity or starting fresh?"
+              : /\b(product shoots?|photography|videography)\b/i.test(message)
+                ? "We shoot product photos, demonstrations and reels for stores and social channels. What do you sell and how many items need filming or photography?"
+                : city &&
+                    /\b(where|based|office|located|location|branch|serve|available|visit|area|service|work)\b/i.test(
+                      message,
+                    ) &&
+                    !enquiry &&
+                    !direct &&
+                    !websiteChoice
+                  ? "We’re based in Erode and serve clients in Coimbatore and Salem. We can review software projects remotely and plan a location shoot around your brief. Which service do you need?"
+                  : /^(?:media services|social media production)[.!]?$/i.test(
+                        message,
+                      )
+                    ? "Our social media production team handles product shoots, content, page management, paid ads, podcasts and branding. What do you want your audience to do?"
+                    : /whatsapp/i.test(message) && !enquiry
+                      ? "Tap WhatsApp below to open a draft with our team. You can edit it before sending."
+                      : websiteChoice
+                        ? "We can help with that. Are you starting a new website or updating one you already have?"
+                        : /^(?:i (?:want|need|needs) (?:a )?)?new website[.!]?$/i.test(
+                              message,
+                            )
+                          ? "What should visitors be able to do first — send an enquiry, book a visit or buy online?"
+                          : /^redesign my website[.!]?$/i.test(message)
+                            ? "What would you most like to improve on your current site — the design, speed or the number of enquiries?"
+                            : direct && !enquiry && !service
+                              ? "You can call or email our team in Erode directly. If you prefer, leave a project brief here."
+                              : null;
     const result = quick
       ? { text: quick, mode: "guide", intent: true }
       : await respond(turns);

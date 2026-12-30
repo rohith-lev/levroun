@@ -30,7 +30,7 @@ export function SearchInfo({
     ...(path.startsWith("/services/")
       ? [["Services", "/services"]]
       : path.startsWith("/media-production/")
-        ? [["Media production", "/media-production"]]
+        ? [["Social media production", "/media-production"]]
         : []),
     [title, path],
   ];

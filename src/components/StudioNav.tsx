@@ -9,28 +9,31 @@ const groups = [
   {
     title: "IT services",
     path: "/services",
-    intro: "From first click to final delivery.",
+    intro: "Bill in store, sell online or bring in an enquiry.",
     items: [
-      ["Web development", "/services/web-development"],
+      ["Billing systems & hardware", "/services/billing-systems"],
+      ["E-commerce stores", "/services/ecommerce"],
+      ["Business websites", "/services/web-development"],
       ["Business software", "/services/erp-solutions"],
       ["Mobile apps", "/services/app-development"],
       ["AI & automation", "/services/ai-solutions"]
     ]
   },
   {
-    title: "Media",
+    title: "Social media production",
     path: "/media-production",
-    intro: "From the first script to the final cut.",
+    intro: "From product shots and posters to paid campaigns.",
     items: [
       ["Content creation", "/media-production/content-creation"],
-      ["Media production", "/media-production/video-production"],
-      ["Social media handling", "/media-production/social-media-handling"],
-      ["Reels & post shooting", "/media-production/reels-and-post-shooting"],
+      ["Digital marketing & ads", "/media-production/digital-marketing"],
+      ["Videography", "/media-production/video-production"],
+      ["Social media management", "/media-production/social-media-handling"],
+      ["Product shoots & photography", "/media-production/reels-and-post-shooting"],
       ["Podcast hosting", "/media-production/podcast-hosting"],
-      ["Rebranding", "/media-production/rebranding"]
+      ["Logos, posters & rebranding", "/media-production/rebranding"]
     ]
   },
-  { title:"Process", path:"/work" },
+  { title:"Work", path:"/work" },
   {
     title: "Company",
     path: "/about",

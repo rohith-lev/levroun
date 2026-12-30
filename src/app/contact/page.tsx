@@ -5,7 +5,7 @@ export async function generateMetadata() {
 
   const title = "Contact our Erode team";
   const url = "/contact";
-  const description = "Contact Levroun India in Erode, Tamil Nadu, by email, phone or project brief to discuss custom software, websites or media production.";
+  const description = "Contact Levroun India in Erode, Tamil Nadu, by email, phone or project brief to discuss custom software, websites or social media production.";
   return {
     title: title,
     description,

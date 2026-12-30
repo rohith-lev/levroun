@@ -213,6 +213,10 @@ export function Brief({
         <select name="scope" defaultValue={scope}>
           {[
             "Website",
+            "Billing systems & hardware",
+            "E-commerce store",
+            "Digital marketing & paid ads",
+            "Social media production",
             "Business software",
             "App",
             "AI & automation",

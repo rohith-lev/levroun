@@ -47,3 +47,18 @@
  .li .hero .selectors {right:10px}
 }
 @media (prefers-reduced-motion:reduce) {#leaders .leaderScene article:not([hidden]){transition:none}}
+
+.li .campaignBridge{border-left:4px solid #149dcf;padding:20px clamp(18px,3vw,36px);background:#edf9ff;margin:30px 0 40px;max-width:950px;text-align:left;border-radius:0 24px 24px 0}
+.li .campaignBridge strong{font-size:clamp(21px,2.4vw,31px);letter-spacing:-.04em;line-height:1.15}
+.li .campaignBridge p{font-size:clamp(16px,1.2vw,20px);line-height:1.5;margin:10px 0}
+.li .campaignBridge a{display:inline-block;color:#005c85;text-decoration:underline;text-underline-offset:4px;padding:10px 0;font-weight:600}
+.li .hero .story h1 span{font-size:.83em;line-height:1.02;max-width:100%;letter-spacing:-.06em}
+.li .hero .story h1 {text-wrap:balance}
+.li .serviceShow[data-service="billing-systems"] .storyPhoto img{object-fit:contain;background:#d9f2ff}
+@media(max-width:760px){.li .hero .story h1 span{font-size:.94em}.li .hero .story p{margin-block:12px}.li .hero .story .actions{margin-top:14px}.li .serviceShow article .cta{font-size:14px}}
+@media(min-width:961px) and (max-width:1190px){.mast.studioNav nav{font-size:13px;gap:8px}.mast.studioNav{padding-inline:3vw}.mast.studioNav .word{font-size:16px}}
+
+.serviceStage{grid-template-columns:minmax(0,1fr)}
+.serviceShow,.serviceShow article>div,.serviceShow .serviceNav{min-width:0;max-width:100%}
+.serviceShow .serviceNav select{width:0;flex:1 1 0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:460px){.li #services .serviceShow h2{font-size:clamp(24px,6.7vw,30px)}.li .serviceShow article h3{line-height:1.1}.serviceStage{padding-bottom:74px}.serviceShow .storyPhoto figcaption{max-width:95%;white-space:normal}}

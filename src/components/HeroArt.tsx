@@ -1,12 +1,12 @@
 "use client";
 import { useState, useRef } from "react";
 import Link from "next/link";
-import { CodeXml, Video, Film, ArrowUpRight } from "lucide-react";
+import { CodeXml, Video, Megaphone, ArrowUpRight } from "lucide-react";
 
 const layers = [
-  { name: "Programming", short:"Code", icon: CodeXml, href:"/services", action:"Explore software" },
-  { name: "Filming", short:"Filming", icon: Video, href:"/media-production/video-production", action:"Plan a brand film" },
-  { name: "Editing", short:"Editing", icon: Film, href:"/media-production/reels-and-post-shooting", action:"Explore reels" },
+  { name: "Programming", short:"Code", icon: CodeXml, href:"/work/retail-pos", action:"See billing screens" },
+  { name: "Filming", short:"Filming", icon: Video, href:"/media-production/reels-and-post-shooting", action:"Plan a shoot" },
+  { name: "Advertising", short:"Ads", icon: Megaphone, href:"/media-production/digital-marketing", action:"Explore ads" },
 ];
 
 function MapRoutes(){

@@ -43,11 +43,11 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL("https://www.levroun.com"),
   title: {
-    default: "LEVROUN INDIA | Software & Media Production in Erode",
+    default: "LEVROUN INDIA | IT Services & Social Media Production in Erode",
     template: "%s | LEVROUN INDIA",
   },
   description:
-    "LEVROUN INDIA — Building software, websites and brand films for startups and enterprises. Based in Erode, Tamil Nadu. Building What's Next.",
+    "Levroun India provides retail billing systems, e-commerce development, business websites and social media production from Erode, Tamil Nadu.",
   authors: [{ name: "LEVROUN INDIA" }],
   creator: "LEVROUN INDIA",
   publisher: "LEVROUN INDIA",
@@ -57,9 +57,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://www.levroun.com",
     siteName: "LEVROUN INDIA",
-    title: "LEVROUN INDIA | Software & Media Production in Erode",
+    title: "LEVROUN INDIA | IT Services & Social Media Production in Erode",
     description:
-      "Building What's Next. LEVROUN INDIA crafts custom software, AI automation, and media production for ambitious businesses.",
+      "Building What's Next. LEVROUN INDIA crafts custom software, AI automation, and social media production for ambitious businesses.",
     images: [
       {
         url: "/image/levroun-logo.png",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "LEVROUN INDIA | Building What's Next",
     description:
-      "Custom software, AI solutions, and media production for startups and enterprises. Erode, Tamil Nadu.",
+      "Custom software, AI solutions, and social media production for startups and enterprises. Erode, Tamil Nadu.",
     images: ["/image/levroun-logo.png"],
   },
   robots: {
@@ -136,6 +136,11 @@ export default async function RootLayout({
         },
         areaServed: ["Erode", "Coimbatore", "Salem"],
         knowsAbout: [
+          "POS billing systems and hardware",
+          "E-commerce development",
+          "Product photography and videography",
+          "Digital marketing and paid advertising",
+          "Logo and poster design",
           "Software development",
           "Corporate film production",
           "Web development",
