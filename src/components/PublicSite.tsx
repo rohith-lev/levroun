@@ -12,7 +12,7 @@ import { Currents } from "./StudioArt";
 import { guides } from "@/lib/guides";
 import { site, google } from "@/lib/site";
 import { rows } from "@/lib/content";
-import { Flight } from "./HeroArt";
+import { HeroStory } from "./HeroArt";
 import { Portfolio, Brief, Industries } from "./Experience";
 
 import Testimonial from "@/lib/models/Testimonial";
@@ -135,21 +135,7 @@ export default async function PublicSite({
       />{" "}
       <section className="hero">
         <Currents />
-        <div className="story">
-          <h1>
-            <small>{copy["Label 1"]} </small>
-            {d.headline} <br />
-            <span>{d.accent}</span>
-          </h1>
-          <p>{d.intro}</p>
-          <div className="actions">
-            <a className="cta" href="#services">
-              {copy["Link 1"]}{" "}
-            </a>
-            <a href="#contact">{copy["Link 2"]}</a>
-          </div>
-        </div>
-        <Flight />
+        <HeroStory headline={d.headline} accent={d.accent} intro={d.intro} copy={copy} />
         <a className="scrollCue" href="#services">
           <span /> {copy["Link 3"]}{" "}
         </a>

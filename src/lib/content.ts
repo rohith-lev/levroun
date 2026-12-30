@@ -3,15 +3,15 @@ export const defaults = {
   gstin: "33AAHCL1247J1ZL",
   pageEdits: "{}",
   headline: "Software &",
-  accent: "creative media.",
+  accent: "brand films.",
   intro:
-    "Based in Erode, we help manufacturers and retailers manage orders, reach buyers and explain their work with websites, custom software and films.",
+    "What would you like your customers to do next? We build websites, apps and films that help people see how you work, ask for a quote or place an order.",
 
   company:
     "Levroun India Pvt Ltd brings software engineering and production together in Erode. We work with founders and operations teams to build digital services, create content, manage social channels and refresh brand identities.",
   founder: "Rohith T",
   biography:
-    "Rohith leads technology strategy at Levroun India. His focus spans AI strategy, software architecture and business software for startups and established companies.",
+    "Rohith leads Levroun’s software team in Erode. He works with founders and operations teams to decide what to build first, how their systems should share data and where AI can save people time.",
   founderFocus:
     "Company direction | Decide which customer problem a release should solve first and how the team will recognise success.\nSoftware architecture | Plan how websites, mobile apps and business systems exchange data as a company grows.\nAI strategy | Identify repetitive work that can be automated and the decisions that need human review.",
   portrait: "/image/Team/rohith.jpeg",

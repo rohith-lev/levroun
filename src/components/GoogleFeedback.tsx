@@ -30,7 +30,7 @@ function LiveReviews({data}:{data:Snapshot}){
  return <section aria-label="Google Maps reviews" className={style.google}>
   <div className={style.score}>
    <div>{data.reviews.length>0&&<strong>{data.average.toFixed(1)} / 5</strong>}
-   <span>{data.reviews.length} {data.reviews.length===1?"review":"reviews"} on Google Maps</span>
+   <span>{data.reviews.length} {data.reviews.length===1?"review":"reviews"} on Google Maps · Newest first</span>
    <time dateTime={data.checkedAt.toISOString()}>Updated {dateFormat.format(data.checkedAt)}</time></div>
    <a href={listing} target="_blank" rel="noopener noreferrer">Open Google Maps ↗</a>
   </div>

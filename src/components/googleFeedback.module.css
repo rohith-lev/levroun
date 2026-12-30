@@ -15,3 +15,17 @@
 .cards figcaption{overflow-wrap:anywhere;font-weight:600}
 .cards blockquote{white-space:pre-line}
 .cards figure{min-width:0}
+
+.cards {align-items:start}
+.cards figure {box-shadow:0 12px 32px #0a396309}
+.cards figcaption {display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:baseline}
+.cards figcaption bdi {min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .google .score>div {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px}
+ .google .score time {grid-column:1/-1}
+ .google .score span {font-size:16px}
+ .google .score {gap:4px}
+ .google .cards {margin-top:16px;gap:14px;grid-template-columns:minmax(0,1fr)}
+ .google .cards figure {padding:20px;border-radius:18px;gap:13px}
+ .google .cards blockquote {font-size:17px;line-height:1.54}
+}

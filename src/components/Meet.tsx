@@ -16,42 +16,43 @@ export function Meet({ members }: { members: string[][] }) {
     const read = () => {
       const i = members.findIndex((m) => "#" + m[5] === location.hash);
       if (i >= 0) {
-        requestAnimationFrame(() => jump(i));
+        requestAnimationFrame(() => { if(ref.current) jump(i); });
       }
     };
+    function again(event:MouseEvent){
+      const link=event.target instanceof Element?event.target.closest(".partnerList a"):null;
+      if(link && link.getAttribute("href")===location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
+        event.preventDefault();
+        read();
+      }
+    }
     read();
+    document.addEventListener("click",again);
     addEventListener("hashchange", read);
-    return () => removeEventListener("hashchange", read);
-  }, [members,jump]);
+    return () => {document.removeEventListener("click",again);removeEventListener("hashchange", read);};
+  }, [members,jump,ref]);
   function select(i: number) {
     const next = (i + members.length) % members.length;
     jump(next);
+    const button=document.activeElement;
+    if(button?.matches(".castActions button")){
+      const label=button.getAttribute("aria-label");
+      requestAnimationFrame(()=>ref.current?.querySelectorAll("article")[next]?.querySelector<HTMLButtonElement>('[aria-label="'+label+'"]')?.focus({preventScroll:true}));
+    }
     history.replaceState(history.state, "", "#" + members[next][5]);
   }
   return (
     <>
-      <div className="cast" role="group" aria-label="Founder">
-        {members.slice(0, 1).map(([name, role], i) => (
-          <button
-            key={name}
-            aria-pressed={i === active}
-            onClick={() => select(i)}
-          >
-            <span>
-              {name}
-              <small>{role.split("&").pop()}</small>
-            </span>
-          </button>
-        ))}
+      <div className="profileIndex">
+        <span>Leadership</span>
+        <span>{String(active+1).padStart(2,"0")} / {String(members.length).padStart(2,"0")}</span>
       </div>
-      <div ref={ref} className="leaderScene" aria-live="polite">
+      <div ref={ref} className="leaderScene" aria-live="polite" aria-label="Leadership profiles" role="region">
         {members.map(([name, role, image, bio, focus, id], i) => (
-          <article key={name} hidden={active !== i} data-leader={id}>
+          <article key={name} id={id} aria-hidden={active !== i} inert={active !== i} data-leader={id}>
             <figure>
-              <SiteImage src={image} alt={name} />
-              <figcaption>
-                0{i + 1} / 0{members.length}
-              </figcaption>
+              <SiteImage src={image} alt={name} loading="eager" />
+
             </figure>
             <div>
               <small>{role}</small>

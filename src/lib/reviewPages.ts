@@ -41,5 +41,6 @@ export async function readReviewPages(load:(pageToken:string)=>Promise<unknown>)
     if(typeof token!=="string"||token.length>8192)throw Error("Invalid cursor");
   }while(token);
   if(reviews.length!==total)throw Error("Incomplete feed");
+  reviews.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
   return {reviews,average,checkedAt:new Date()};
 }

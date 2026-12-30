@@ -24,6 +24,7 @@ import "./aboutPromo.css";
 import "./scrollCards.css";
 import "./serviceFlight.css";
 import "./studioEdition.css";
+import "./polish.css";
 import MainLayout from "@/layouts/MainLayout";
 import Script from "next/script";
 

@@ -27,3 +27,10 @@ test("do not publish partial or duplicate responses",async()=>{
 test("accept a confirmed empty listing",async()=>{
  assert.equal((await readReviewPages(async()=>({totalReviewCount:0}))).reviews.length,0);
 });
+
+test("show new reviews before older reviews even across pages",async()=>{
+ const feed=await readReviewPages(async token=>token?
+  {...page,reviews:[{...entry(10),createTime:"2026-04-01T13:00:00Z"}]}:
+  {...page,reviews:data.slice(0,10),nextPageToken:"second"});
+ assert.equal(feed.reviews[0].name,"Fixture 10");
+});

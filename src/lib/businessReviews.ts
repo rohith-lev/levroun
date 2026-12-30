@@ -10,7 +10,7 @@ const key="levroun-google-v1";
 function endpoint(){
   const value=process.env.GBP_REVIEWS_FEED;
   if(!value)return null;
-  if(/^https:\/\/hook\.us2\.make\.com\/[A-Za-z0-9_-]{20,100}$/.test(value))return value;
+  if(/^https:\/\/hook\.eu1\.make\.com\/[A-Za-z0-9_-]{20,100}$/.test(value))return value;
   if(!process.env.VERCEL&&process.env.ALLOW_LOCAL_MONGO==="true"&&/^http:\/\/127\.0\.0\.1:\d+\/reviews$/.test(value))return value;
   return null;
 }

@@ -4,9 +4,9 @@ import Link from "next/link";
 import { CodeXml, Video, Film, ArrowUpRight } from "lucide-react";
 
 const layers = [
-  { name: "Programming", short:"Code", icon: CodeXml, href:"/services", action:"Explore software services" },
+  { name: "Programming", short:"Code", icon: CodeXml, href:"/services", action:"Explore software" },
   { name: "Filming", short:"Filming", icon: Video, href:"/media-production/video-production", action:"Plan a brand film" },
-  { name: "Editing", short:"Editing", icon: Film, href:"/media-production/social-edits", action:"Explore editing formats" },
+  { name: "Editing", short:"Editing", icon: Film, href:"/media-production/reels-and-post-shooting", action:"Explore reels" },
 ];
 
 function MapRoutes(){
@@ -17,11 +17,26 @@ function MapRoutes(){
  </svg>
 }
 
-export function Flight() {
+export function HeroStory({headline,accent,intro,copy}:{headline:string;accent:string;intro:string;copy:Record<string,string>}) {
+  const [pick,change]=useState<number|null>(null);
+  const service=pick===null?null:layers[pick];
+  return <>
+    <div className="story">
+      <h1><small>{copy["Label 1"]} </small>{headline} <br/><span>{accent}</span></h1>
+      <p aria-live="polite" aria-atomic="true"><span key={pick??"intro"} className="storyLine">{service?copy[["Code example","Film example","Edit example"][pick!]]:intro}</span></p>
+      <div className="actions">
+        <a className="cta" href={service?.href??"#services"}>{service?.action??copy["Link 1"]}</a>
+        <a href="#contact">{copy["Link 2"]}</a>
+      </div>
+    </div>
+    <Flight onChoose={change}/>
+  </>
+}
+export function Flight({onChoose}:{onChoose?:(i:number)=>void}={}) {
   const [focus, set] = useState(0);
   const [exploring, choose] = useState(false);
   const deck=useRef<HTMLDivElement>(null);
-  function select(i:number) {set(i);choose(true)}
+  function select(i:number) {set(i);choose(true);onChoose?.(i)}
   function tilt(x:number,y:number) {
     const d=deck.current;
     if(!d || document.documentElement.classList.contains("flight-paused"))return;
@@ -63,7 +78,7 @@ export function Flight() {
             <span>{short}</span>
           </button>
         ))}
-        {exploring && <Link key={focus} prefetch={false} className="sceneLink" href={layers[focus].href}>{layers[focus].action}<ArrowUpRight size={15} aria-hidden/></Link>}
+        {exploring && !onChoose && <Link key={focus} prefetch={false} className="sceneLink" href={layers[focus].href}>{layers[focus].action}<ArrowUpRight size={15} aria-hidden/></Link>}
       </div>
     </div>
   );
